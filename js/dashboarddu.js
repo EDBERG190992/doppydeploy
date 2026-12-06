@@ -94,8 +94,8 @@ function showToast(msg){
 
 function speciesToIcon(petTypes){
   const key = (petTypes || '').toLowerCase();
-  const map = { dog:'assets/dogd.png', cat:'assets/catd.png', bird:'assets/parrotd.png', turtle:'assets/turtled.png', rabbit:'assets/rabitd.png', lizard:'assets/lizardd.png' };
-  return map[key] || 'assets/PawB.png';
+  const map = { dog:'assets/pets/dogd.png', cat:'assets/pets/catd.png', bird:'assets/pets/parrotd.png', turtle:'assets/pets/turtled.png', rabbit:'assets/pets/rabitd.png', lizard:'assets/pets/lizardd.png' };
+  return map[key] || 'assets/icons/PawB.png';
 }
 function speciesLabel(petTypes){
   const key = (petTypes || '').toLowerCase();

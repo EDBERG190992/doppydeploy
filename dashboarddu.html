@@ -17,14 +17,14 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="logo">
-        <img src="assets/Type 2.png" alt="Doppy Logo" height="150" width="150">
+        <img src="assets/logo.png" alt="Doppy Logo" height="150" width="150">
       </div>
     </div>
 <nav>
-<button class="nav-item active" data-view="dashboard" onclick="showView('dashboard', this)"><span class="icon"><img src="assets/HomeW.png" alt="Panel" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Panel</span></button>
-<button class="nav-item" data-view="calendar" onclick="showView('calendar', this)"><span class="icon"><img src="assets/CalendarW.png" alt="Calendario" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Calendario</span></button>
-<button class="nav-item" data-view="petwall" onclick="showView('petwall', this)"><span class="icon"><img src="assets/PawW.png" alt="Muro de mascotas" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Muro de mascotas</span></button>
-<button class="nav-item" data-view="profile" onclick="showView('profile', this)"><span class="icon"><img src="assets/UserW.png" alt="Perfil" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Perfil</span></button>
+<button class="nav-item active" data-view="dashboard" onclick="showView('dashboard', this)"><span class="icon"><img src="assets/icons/HomeW.png" alt="Panel" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Panel</span></button>
+<button class="nav-item" data-view="calendar" onclick="showView('calendar', this)"><span class="icon"><img src="assets/icons/CalendarW.png" alt="Calendario" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Calendario</span></button>
+<button class="nav-item" data-view="petwall" onclick="showView('petwall', this)"><span class="icon"><img src="assets/icons/PawW.png" alt="Muro de mascotas" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Muro de mascotas</span></button>
+<button class="nav-item" data-view="profile" onclick="showView('profile', this)"><span class="icon"><img src="assets/icons/UserW.png" alt="Perfil" width="36" height="36"></span> <span class="nav-label" style="margin-left:10px;">Perfil</span></button>
 </nav>
     <button class="add-pet-btn" id="addPetBtn">Agregar mascota <span>+</span></button>
     <!-- Agregar mascota -> abre formulario POST /api/pets (nombre, especie, raza, edad, peso, foto) -->
@@ -40,7 +40,7 @@
         <!-- input -> GET /api/search?q= (busca posts, eventos, mascotas según la vista activa) -->
       </div>
       <div class="right">
-        <button class="icon-btn" id="bellBtn" title="Notificaciones"><img src="assets/NotiB.png" alt="Notifications" width="36" height="36"><span class="badge" id="bellBadge">1</span></button>
+        <button class="icon-btn" id="bellBtn" title="Notificaciones"><img src="assets/icons/NotiB.png" alt="Notifications" width="36" height="36"><span class="badge" id="bellBadge">1</span></button>
         <!-- notificaciones -> tabla notifications (usuario_id, mensaje, leido, fecha) -->
         <div class="avatar-dropdown">
           <div style="display:flex; align-items:center; gap:6px; cursor:pointer;" id="avatarBtn">
@@ -248,12 +248,12 @@
       </div>
 
       <div class="notif-highlight">
-        <div class="ic"><img src="assets/CalendarB.png" alt="Notifications" width="24" height="24"></div>
+        <div class="ic"><img src="assets/icons/CalendarB.png" alt="Notifications" width="24" height="24"></div>
         <div>
           <h3>Cita de chequeo de Leo</h3>
           <p>Recordándote tener cuidado con las citas de Max</p>
         </div>
-        <div class="bell-badge"><img src="assets/NotiB.png" alt="Notifications" width="24" height="24"><span class="count">1</span></div>
+        <div class="bell-badge"><img src="assets/icons/NotiB.png" alt="Notifications" width="24" height="24"><span class="count">1</span></div>
       </div>
 
       <div class="section-label">Hoy</div>

@@ -33,12 +33,12 @@ function nombreDesdeEmail(email){
 
 // Se agregan turtle y lizard para que coincida con las 6 opciones de selpetdu.html.
 const petTypes = {
-  dog:    { image: 'assets/dogd.png', label: 'Dog' },
-  cat:    { image: 'assets/catd.png', label: 'Cat' },
-  bird:   { image: 'assets/parrotd.png', label: 'Bird' },
-  turtle: { image: 'assets/turtled.png', label: 'Turtle' },
-  rabbit: { image: 'assets/rabitd.png', label: 'Rabbit' },
-  lizard: { image: 'assets/lizardd.png', label: 'Lizard' }
+  dog:    { image: 'assets/pets/dogd.png', label: 'Dog' },
+  cat:    { image: 'assets/pets/catd.png', label: 'Cat' },
+  bird:   { image: 'assets/pets/parrotd.png', label: 'Bird' },
+  turtle: { image: 'assets/pets/turtled.png', label: 'Turtle' },
+  rabbit: { image: 'assets/pets/rabitd.png', label: 'Rabbit' },
+  lizard: { image: 'assets/pets/lizardd.png', label: 'Lizard' }
 };
 const typeKeys = Object.keys(petTypes);
 

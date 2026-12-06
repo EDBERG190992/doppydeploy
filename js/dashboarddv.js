@@ -19,8 +19,8 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 /* ---------- helpers compartidos ---------- */
 function speciesToIcon(petTypes){
   const key = (petTypes || '').toLowerCase();
-  const map = { dog:'assets/dogd.png', cat:'assets/catd.png', bird:'assets/parrotd.png', turtle:'assets/turtled.png', rabbit:'assets/rabitd.png', lizard:'assets/lizardd.png' };
-  return map[key] || 'assets/PawB.png';
+  const map = { dog:'assets/pets/dogd.png', cat:'assets/pets/catd.png', bird:'assets/pets/parrotd.png', turtle:'assets/pets/turtled.png', rabbit:'assets/pets/rabitd.png', lizard:'assets/pets/lizardd.png' };
+  return map[key] || 'assets/icons/PawB.png';
 }
 function ageToText(age, isYears){ return `${age ?? 0} ${isYears ? 'year' : 'month'}${age === 1 ? '' : 's'}`; }
 function dateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }

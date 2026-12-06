@@ -183,7 +183,7 @@ a{color:inherit;}
 .pet-meta .pet-sub{font-size:13px;color:var(--text-muted);padding:0 6px;}
 .pet-photo{
   position:relative;min-height:190px;border-radius:14px;overflow:hidden;border:2px dashed var(--card-border);
-  background:var(--soft) url('../assets/PawW.png') center/64px no-repeat;
+  background:var(--soft) url('../assets/icons/PawW.png') center/64px no-repeat;
 }
 .pet-photo.has-photo{border-style:solid;background:var(--soft);}
 .pet-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
@@ -211,7 +211,7 @@ a{color:inherit;}
 .vet-photo-wrap{display:flex;gap:14px;align-items:center;margin-bottom:12px;}
 .vet-photo{
   position:relative;width:100%;height:120px;border-radius:14px;overflow:hidden;border:2px dashed var(--card-border);
-  background:var(--soft) url('../assets/HomeW.png') center/54px no-repeat;
+  background:var(--soft) url('../assets/icons/HomeW.png') center/54px no-repeat;
 }
 .vet-photo.has-photo{border-style:solid;}
 .vet-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
