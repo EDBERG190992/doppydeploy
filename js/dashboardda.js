@@ -10,13 +10,11 @@
    inválida, etc.) el resto de la app se sigue mostrando igual — solo
    que sin datos reales — en vez de dejar la pantalla en blanco. */
 // TODO: pegá tu anon/publishable key real acá.
-const SUPABASE_URL = 'https://xyiebwrjkmvmcpdhenjk.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5aWVid3Jqa212bWNwZGhlbmprIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NDc3OTMsImV4cCI6MjA5NzEyMzc5M30.ABcKRjoz9Cd5lSngSON8BblpBpljcPaZk-8lfh91RU8';
 
 let supabaseClient = null;
 try {
   if (window.supabase && typeof window.supabase.createClient === 'function') {
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   } else {
     console.error('[Doppy] Supabase JS library did not load (check the CDN <script> tag in the HTML).');
   }
@@ -644,7 +642,7 @@ const statCounters = { activos: 0, total: 0 };
 
 function requireSupabase(){
   if (!supabaseClient) {
-    toast('⚠️ Not connected to Supabase — check SUPABASE_ANON_KEY and your internet connection');
+    toast('⚠️ Not connected to Supabase — check SUPABASE_KEY and your internet connection');
     return false;
   }
   return true;
