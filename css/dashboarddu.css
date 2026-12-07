@@ -590,3 +590,6 @@ a{color:inherit;}
 .form-field .invalid,.compose .invalid,.comment-form .invalid{border-color:var(--red) !important;background:var(--red-100) !important;}
 .form-field .hint{font-size:11px;color:var(--text-muted);}
 [contenteditable="true"].invalid{box-shadow:0 0 0 2px var(--red) !important;background:var(--red-100) !important;}
+
+/* Las consultas traen saltos de línea (peso y temperatura arriba, diagnóstico abajo) */
+.history-item{white-space:pre-line;}

@@ -26,5 +26,6 @@ Ejecuta en el SQL Editor, en este orden:
 1. `supabase/00_esquema.sql`: crea las tablas
 2. `supabase/01_restricciones.sql`: reglas de validación
 3. `supabase/02_rls_borrador.sql`: seguridad por fila (RLS)
+4. `supabase/03_consultas.sql`: peso y temperatura en las consultas (solo para bases creadas antes de este cambio)
 
 Luego pon tu URL y tu clave publicable en `js/supabase-client.js`.

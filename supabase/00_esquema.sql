@@ -146,6 +146,8 @@ create table if not exists public.clinical_records (
   veterinarian_id  bigint references public.veterinary_staff(id) on delete set null,
   record_type      text,
   description      text,
+  weight_kg        numeric(5,2),   -- peso en la consulta
+  temperature_c    numeric(4,1),   -- temperatura en la consulta
   created_at       timestamptz not null default now()
 );
 
