@@ -697,7 +697,7 @@ async function loadPets(){
     const nextDue = dueDates[0];
     let vac = 'Al día';
     if (nextDue) {
-      const days = (new Date(nextDue) - new Date()) / 86400000;
+      const days = (new Date(nextDue + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000;
       if (days < 0) vac = 'Vencido';
       else if (days <= 30) vac = 'Próxima';
     }
@@ -710,7 +710,7 @@ async function loadPets(){
       owner: p.users?.name || '—',
       vet: p.veterinary_staff?.nombre || 'Sin asignar',
       vac,
-      next: nextDue ? new Date(nextDue).toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Sin cita',
+      next: nextDue ? new Date(nextDue + 'T00:00:00').toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Sin cita',
       emoji: speciesToIcon(p.petTypes)
     };
   });
@@ -755,7 +755,7 @@ async function loadAfiliaciones(){
   const statusLabel = { active: 'Activo', pending: 'Pendiente', rejected: 'Rechazado', unclaimed: 'Activo', expired: 'Vencido' };
 
   const mapped = (data || []).map(a => {
-    const daysLeft = a.expiration_date ? Math.max(0, Math.ceil((new Date(a.expiration_date) - new Date()) / 86400000)) : 0;
+    const daysLeft = a.expiration_date ? Math.max(0, Math.ceil((new Date(a.expiration_date + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000)) : 0;
     const isExpired = a.status === 'expired' || (a.expiration_date && daysLeft === 0 && a.status !== 'active');
     return {
       dbId: a.id,
@@ -765,7 +765,7 @@ async function loadAfiliaciones(){
       owner: a.users?.name || (a.status === 'unclaimed' ? 'Sin usar' : '—'),
       email: a.users?.email || '—',
       status: statusLabel[a.status] || a.status,
-      exp: a.expiration_date ? new Date(a.expiration_date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }) : '—',
+      exp: a.expiration_date ? new Date(a.expiration_date + 'T00:00:00').toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' }) : '—',
       daysLeft,
       uses: `${a.current_uses || 0}/${a.max_uses || 10}`,
       pending: a.status === 'pending',
