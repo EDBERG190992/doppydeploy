@@ -59,6 +59,7 @@ button{cursor:pointer;}
 .nav-item:hover img{opacity:.8;}
 .nav-item.active{background:var(--blue-50);color:var(--blue);}
 .nav-item.active img{filter:none;opacity:1;}
+.nav-logout{color:var(--red, #DC2626);}
 .nav-spacer{flex:1;}
 
 .main{flex:1;min-width:0;display:flex;flex-direction:column;}

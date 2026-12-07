@@ -90,11 +90,19 @@ function checkAllDv(pares){
    SESIÓN: resolver qué veterinario/staff está logueado y a qué
    clínica pertenece (auth.users -> veterinary_staff.auth_user_id)
    ============================================================ */
+async function cerrarSesionVet(){
+  if(!confirm('¿Cerrar sesión en Doppy?')) return;
+  try { if(supabaseClient) await supabaseClient.auth.signOut(); } catch (e) { console.error(e); }
+  ['accountType','userId','userEmail','userName','doppy_user_type','vetClinicId','vetStaffId','vetVeterinaryId'].forEach(k => localStorage.removeItem(k));
+  window.location.href = 'index.html';
+}
+
 async function loadCurrentStaffContext(){
   try{
     const { data: { user }, error: authErr } = await supabaseClient.auth.getUser();
     if(authErr || !user){
-      console.warn('[Doppy] No active session for the vet portal.');
+      // Sin sesión: al login, en vez de mostrar un veterinario de ejemplo.
+      window.location.replace('logindv.html');
       return;
     }
     const { data: staff, error } = await supabaseClient
@@ -103,7 +111,9 @@ async function loadCurrentStaffContext(){
       .eq('auth_user_id', user.id)
       .maybeSingle();
     if(error || !staff){
-      console.warn('[Doppy] Logged-in user has no matching row in "veterinary_staff".', error);
+      // La cuenta no es de un veterinario: de vuelta al login.
+      console.warn('[Doppy] La cuenta no tiene una fila en "veterinary_staff".', error);
+      window.location.replace('logindv.html');
       return;
     }
     CURRENT_STAFF_ID = staff.id;
