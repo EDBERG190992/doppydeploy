@@ -408,3 +408,9 @@ button{cursor:pointer;}
 
 /* ---------- validaciones ---------- */
 .invalid,.form-group .invalid{border-color:var(--red) !important;background:var(--red-100) !important;}
+
+/* Consultas del historial médico */
+.consulta-item{border:1px solid #F3F4F6;border-radius:10px;padding:10px 12px;margin-bottom:8px;}
+.consulta-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:4px;flex-wrap:wrap;}
+.consulta-head span{color:#6B7280;font-size:12px;}
+.consulta-body{font-size:13px;color:#374151;white-space:pre-line;}

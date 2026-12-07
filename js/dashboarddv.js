@@ -49,6 +49,7 @@ const RE_VACUNA         = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9' ().,+\/-]{2,
 const APPT_TIPOS_VALIDOS = ['Vacunación', 'Consulta', 'Reseña', 'Chequeo de dermatología', 'Desparasitación'];
 const IMG_MAX_BYTES = 5 * 1024 * 1024;
 
+function escDv(v){ return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]); }
 const limpiarTexto = v => String(v ?? '').trim().replace(/[ \t]+/g, ' ');
 const tieneLetraDv = v => /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(v);
 
@@ -331,13 +332,22 @@ async function openPet(id){
   document.getElementById('pet-detail').innerHTML = `<p style="padding:20px;color:#6B7280;">Cargando...</p>`;
 
   const [recordsRes, rxRes, notesRes, vaccRes] = await Promise.all([
-    supabaseClient.from('clinical_records').select('id, record_type, description, created_at').eq('pet_id', id).order('created_at', { ascending: false }),
+    supabaseClient.from('clinical_records').select('*').eq('pet_id', id).order('created_at', { ascending: false }),
     supabaseClient.from('prescriptions').select('id, medicine, instructions, created_at').eq('pet_id', id).order('created_at', { ascending: false }),
     supabaseClient.from('vet_private_notes').select('id, note, created_at').eq('pet_id', id).order('created_at', { ascending: false }),
     supabaseClient.from('vaccination_record').select('id, vaccine_name, dose_number, next_due_date, created_at').eq('pet_id', id).order('created_at', { ascending: false })
   ]);
 
-  p.medicalRecords = (recordsRes.data || []).map(r => ({ date: new Date(r.created_at).toLocaleDateString('es'), summary: r.description || r.record_type || '—' }));
+  p.medicalRecords = (recordsRes.data || []).map(r => ({
+    date: new Date(r.created_at).toLocaleDateString('es'),
+    type: r.record_type || 'Consulta',
+    summary: r.description || '—',
+    weight: r.weight_kg ?? null,
+    temp: r.temperature_c ?? null
+  }));
+  // El peso de la ficha es el de la consulta más reciente que lo tenga.
+  const ultimoPeso = p.medicalRecords.find(r => r.weight !== null);
+  p.weight = ultimoPeso ? `${Number(ultimoPeso.weight).toLocaleString('es')} kg` : 'Sin peso';
   p.prescriptions = (rxRes.data || []).map(r => ({ date: new Date(r.created_at).toLocaleDateString('es'), medicine: r.medicine, instructions: r.instructions || '' }));
   p.privateNotes = (notesRes.data || []).map(n => ({ date: new Date(n.created_at).toLocaleDateString('es'), note: n.note }));
   p.vaccinations = (vaccRes.data || []).map(v => ({
@@ -348,9 +358,13 @@ async function openPet(id){
   }));
 
   const vcBc = { 'Al día':'b-green', 'Próxima':'b-blue', 'Vencida':'b-orange' };
-  const recordsHtml = p.medicalRecords.map(r => `
-      <div class="info-row"><span class="info-label">${r.date}</span><span class="info-val">${r.summary}</span></div>
-    `).join('') || `<p style="font-size:13px;color:#6B7280">No hay historial médico.</p>`;
+  const recordsHtml = p.medicalRecords.map(r => {
+      const vitales = [r.weight !== null ? `${Number(r.weight).toLocaleString('es')} kg` : '', r.temp !== null ? `${Number(r.temp).toLocaleString('es')} °C` : ''].filter(Boolean).join(' · ');
+      return `<div class="consulta-item">
+        <div class="consulta-head"><b>${escDv(r.type)}</b><span>${r.date}${vitales ? ' · ' + vitales : ''}</span></div>
+        <div class="consulta-body">${escDv(r.summary)}</div>
+      </div>`;
+    }).join('') || `<p style="font-size:13px;color:#6B7280">No hay historial médico.</p>`;
   const prescriptionHtml = p.prescriptions.length ? p.prescriptions.map(r => `
       <div class="info-row"><span class="info-label">${r.date}</span><span class="info-val">${r.medicine} — ${r.instructions}</span></div>
     `).join('') : `<p style="font-size:13px;color:#6B7280">Todavía no hay recetas.</p>`;
@@ -389,6 +403,37 @@ async function openPet(id){
     <div class="section-card" style="margin-bottom:12px">
       <div class="section-header"><span class="section-title">Historial médico</span></div>
       ${recordsHtml}
+      <div style="margin-top:12px;border-top:1px solid #F3F4F6;padding-top:12px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px">Registrar consulta</div>
+        <div class="form-row" style="display:flex;gap:12px;flex-wrap:wrap">
+          <div class="form-group" style="flex:2;min-width:180px">
+            <label>Tipo de consulta</label>
+            <select id="new-consulta-tipo" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px">
+              <option value="">Seleccionar...</option>
+              <option>Consulta general</option>
+              <option>Control</option>
+              <option>Vacunación</option>
+              <option>Emergencia</option>
+              <option>Cirugía</option>
+              <option>Dermatología</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex:1;min-width:110px">
+            <label>Peso (kg)</label>
+            <input id="new-consulta-peso" type="number" min="0.05" max="200" step="0.05" placeholder="Ej.: 12.5" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px">
+          </div>
+          <div class="form-group" style="flex:1;min-width:110px">
+            <label>Temperatura (°C, opcional)</label>
+            <input id="new-consulta-temp" type="number" min="30" max="45" step="0.1" placeholder="Ej.: 38.5" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px">
+          <label>Motivo, diagnóstico y tratamiento</label>
+          <textarea id="new-consulta-texto" maxlength="1000" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px;min-height:90px;resize:vertical" placeholder="Ej.: Vómitos desde ayer. Gastritis leve. Dieta blanda 3 días y control el viernes."></textarea>
+        </div>
+        <button class="btn-submit" style="margin-top:12px" onclick="saveConsulta(${p.id})">Guardar consulta</button>
+      </div>
     </div>
     <div class="section-card" style="margin-bottom:12px">
       <div class="section-header"><span class="section-title">Vacunas</span></div>
@@ -433,6 +478,44 @@ async function openPet(id){
         <button class="btn-submit" onclick="savePrivateNote(${p.id})">Guardar nota</button>
       </div>
     </div>`;
+}
+
+/* ---- Consulta: se guarda en clinical_records (el dueño la ve en su historial) ---- */
+async function saveConsulta(petId){
+  const tipoEl = document.getElementById('new-consulta-tipo');
+  const pesoEl = document.getElementById('new-consulta-peso');
+  const tempEl = document.getElementById('new-consulta-temp');
+  const textoEl = document.getElementById('new-consulta-texto');
+  const tipo = tipoEl?.value || '';
+  const pesoRaw = (pesoEl?.value || '').trim();
+  const tempRaw = (tempEl?.value || '').trim();
+  const texto = limpiarTexto(textoEl?.value);
+  const peso = pesoRaw ? Number(pesoRaw) : null;
+  const temp = tempRaw ? Number(tempRaw) : null;
+
+  if(!checkAllDv([
+    [tipoEl, tipo ? null : 'Elige el tipo de consulta.'],
+    [pesoEl, peso === null ? 'Escribe el peso de la mascota.' : (!(peso > 0 && peso <= 200) ? 'El peso debe estar entre 0.05 y 200 kg.' : null)],
+    [tempEl, temp !== null && !(temp >= 30 && temp <= 45) ? 'La temperatura debe estar entre 30 y 45 °C.' : null],
+    [textoEl, validarTextoDv(texto, 5, 1000, 'Motivo y diagnóstico')]
+  ])) return;
+
+  // El peso y la temperatura también van en el texto, para que el dueño los vea en su historial.
+  const vitales = [`Peso: ${peso} kg`, temp !== null ? `Temperatura: ${temp} °C` : ''].filter(Boolean).join(' · ');
+  const fila = {
+    pet_id: petId, veterinarian_id: CURRENT_STAFF_ID,
+    record_type: tipo, description: `${vitales}\n${texto}`,
+    weight_kg: peso, temperature_c: temp
+  };
+  let { error } = await supabaseClient.from('clinical_records').insert(fila);
+  // Si la base todavía no tiene las columnas de peso y temperatura (falta 03_consultas.sql),
+  // se guarda igual, con los datos solo en el texto.
+  if(error && /weight_kg|temperature_c/.test(error.message || '')){
+    delete fila.weight_kg; delete fila.temperature_c;
+    ({ error } = await supabaseClient.from('clinical_records').insert(fila));
+  }
+  if(error){ console.error('[Doppy] saveConsulta', error); alert('Error al guardar la consulta: ' + error.message); return; }
+  openPet(petId);
 }
 
 async function saveVaccination(petId){
