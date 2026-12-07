@@ -117,7 +117,7 @@ async function register() {
   }
 
   btn.disabled = true;
-  btn.textContent = 'Creating account…';
+  btn.textContent = 'Creando cuenta…';
 
   try {
     // 1. Create the user in Supabase Auth. Supabase Auth stores the
@@ -140,7 +140,7 @@ async function register() {
     // If email confirmation is required, Supabase may not return a user id here.
     if (!data.user) {
       console.warn('[Doppy] Signup returned no user (email confirmation may be required).');
-      showToast('⚠️ Check your email to confirm your account.');
+      showToast('⚠️ Revisa tu correo para confirmar tu cuenta.');
       return;
     }
 
@@ -161,7 +161,7 @@ async function register() {
       return;
     }
 
-    showToast('🐾 Account created successfully!');
+    showToast('🐾 ¡Cuenta creada con éxito!');
     document.getElementById('nombre').value = '';
     document.getElementById('email').value  = '';
     document.getElementById('pass').value   = '';
@@ -176,6 +176,6 @@ async function register() {
     showToast('❌ An unexpected error occurred.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Sign up';
+    btn.textContent = 'Registrarme';
   }
 }

@@ -144,8 +144,8 @@ function initAccountView(){
   if(topbarAvatarEl) topbarAvatarEl.textContent = initials;
   if(topbarNameEl) topbarNameEl.textContent = name;
   if(topbarRoleEl) topbarRoleEl.textContent = currentStaffContext.role;
-  if(heroTitleEl) heroTitleEl.textContent = `Welcome back, ${name.split(' ')[0]}!`;
-  if(heroSubtitleEl) heroSubtitleEl.textContent = `Here's a summary of your clinic today.`;
+  if(heroTitleEl) heroTitleEl.textContent = `¡Bienvenido de nuevo, ${name.split(' ')[0]}!`;
+  if(heroSubtitleEl) heroSubtitleEl.textContent = 'Este es el resumen de tu clínica hoy.';
   if(avatarEl) avatarEl.textContent = initials;
   if(profileNameEl) profileNameEl.textContent = name;
   if(profileRoleEl) profileRoleEl.textContent = `${currentStaffContext.role} · ${currentStaffContext.clinicName}`;
@@ -308,7 +308,7 @@ async function openPet(id){
   document.getElementById('page-title').textContent = p.name;
   showView('pet');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('pet-detail').innerHTML = `<p style="padding:20px;color:#6B7280;">Loading...</p>`;
+  document.getElementById('pet-detail').innerHTML = `<p style="padding:20px;color:#6B7280;">Cargando...</p>`;
 
   const [recordsRes, rxRes, notesRes, vaccRes] = await Promise.all([
     supabaseClient.from('clinical_records').select('id, record_type, description, created_at').eq('pet_id', id).order('created_at', { ascending: false }),

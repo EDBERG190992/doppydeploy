@@ -68,8 +68,8 @@
         <div class="pet-features-grid">
           <div class="pet-meta">
             <!-- pets.edad / pets.peso -->
-            <h3 id="dashPetName" contenteditable="true" data-field="edad">[Name]</h3>
-            <h3 id="dashPetAge" contenteditable="true" data-field="peso">[Age]</h3>
+            <h3 id="dashPetName" contenteditable="true" data-field="edad"></h3>
+            <h3 id="dashPetAge" contenteditable="true" data-field="peso"></h3>
           </div>
           <div class="pet-photo" id="dashPetPhotoWrap">
             <img class="pet-photo-img" id="dashPetPhotoImg" style="display:none;" alt="Pet photo">
@@ -79,20 +79,8 @@
           <div class="vaccination-card-wrap">
             <div class="vaccination-card">
               <h4>Carné de vacunación</h4>
-              <div class="legend">
-                <span><i class="dot" style="background:#7ee0f0"></i>Rabia</span>
-                <span><i class="dot" style="background:#4fc3e8"></i>Moquillo</span>
-                <span><i class="dot" style="background:#2e86d6"></i>Parvovirus</span>
-                <span><i class="dot" style="background:#1e5fa8"></i>Bordetella</span>
-              </div>
-              <div class="bars">
-                <div class="y-axis"><span>2.5</span><span>2.0</span><span>1.5</span><span>1.0</span><span>0.5</span><span>0.0</span></div>
-                <!-- tabla vaccinations(mascota_id, tipo, dosis, fecha) -->
-                <div class="bar-group"><div class="bar" style="height:55%;background:#7ee0f0"></div><div class="bar-label">Rabia</div></div>
-                <div class="bar-group"><div class="bar" style="height:75%;background:#4fc3e8"></div><div class="bar-label">Moquillo</div></div>
-                <div class="bar-group"><div class="bar" style="height:90%;background:#2e86d6"></div><div class="bar-label">Parvovirus</div></div>
-                <div class="bar-group"><div class="bar" style="height:100%;background:#1e5fa8"></div><div class="bar-label">Bordetella</div></div>
-              </div>
+              <div class="legend"></div>
+              <div class="bars"><p class="empty" style="margin:auto;text-align:center;">Cargando vacunas…</p></div>
             </div>
           </div>
         </div>
@@ -126,7 +114,7 @@
           <div id="scheduleList">
             <!-- generado dinámicamente desde tabla appointments vía renderSchedule() -->
           </div>
-          <button class="new-appointment-btn" id="newAppointmentBtn">+ New appoiment</button>
+          <button class="new-appointment-btn" id="newAppointmentBtn">+ Nueva cita</button>
           <!-- POST /api/appointments {mascota_id, fecha, hora, motivo} -->
         </section>
 
@@ -135,8 +123,8 @@
           <div class="quick-actions">
             <button class="quick-action" onclick="showView('profile', document.querySelector('[data-view=profile]'))"><span class="qa-icon">👤</span> Perfil</button>
             <button class="quick-action" onclick="showView('petwall', document.querySelector('[data-view=petwall]'))"><span class="qa-icon">💬</span> Muro de mascotas</button>
-            <button class="quick-action" onclick="goToSettings()"><span class="qa-icon">⚙️</span> Settings</button>
-            <button class="quick-action qa-emergency" onclick="confirmEmergency(document.querySelector('[data-view=emergency]'))"><span class="qa-icon">🚨</span> Emergency</button>
+            <button class="quick-action" onclick="goToSettings()"><span class="qa-icon">⚙️</span> Configuración</button>
+            <button class="quick-action qa-emergency" onclick="confirmEmergency(document.querySelector('[data-view=emergency]'))"><span class="qa-icon">🚨</span> Emergencia</button>
           </div>
         </section>
       </div>
@@ -165,9 +153,9 @@
           </div>
 
           <section class="card">
-            <div class="card-header"><h2>Basic Information ⓘ</h2></div>
+            <div class="card-header"><h2>Información básica ⓘ</h2></div>
             <div class="info-row">
-              <div class="left"><span class="icon-mini"></span> Phone Number</div>
+              <div class="left"><span class="icon-mini"></span> Teléfono</div>
               <!-- users.telefono todavía no existe: se deja este valor de ejemplo editable
                    hasta que agregues la columna; ver loadUserPerfilFromSupabase() -->
               <div class="value" id="profilePhone" contenteditable="true" data-field="telefono">333-5567</div>
@@ -182,13 +170,13 @@
               <!-- users.email -->
             </div>
             <div class="info-row">
-              <div class="left"><span class="icon-mini"></span> Code of access to Doppy</div>
+              <div class="left"><span class="icon-mini"></span> Contraseña</div>
               <!-- users.contra: nunca se muestra el valor real, solo asteriscos -->
               <div class="value" id="profileAccessCode">*********</div>
               <button class="btn-outline" onclick="openAccessCodeModal()">Editar</button>
             </div>
             <div class="info-row">
-              <div class="left"><span class="icon-mini"></span> Age of the owner</div>
+              <div class="left"><span class="icon-mini"></span> Fecha de nacimiento</div>
               <!-- users.fecha_nacimiento todavía no existe: valor de ejemplo editable
                    hasta que agregues la columna; ver loadUserPerfilFromSupabase() -->
               <div class="value" id="profileOwnerAge" contenteditable="true" data-field="fecha_nacimiento">15 de mayo de 1990</div>
@@ -198,14 +186,14 @@
           </section>
 
           <section class="card">
-            <div class="card-header"><h2>Details ⓘ</h2></div>
+            <div class="card-header"><h2>Detalles ⓘ</h2></div>
             <div class="info-row">
               <!-- affiliations + veterinary (la afiliación se crea al escanear el QR de la clínica) -->
-              <div class="left"><span class="icon-mini"></span> Associated clinic(s)</div>
+              <div class="left"><span class="icon-mini"></span> Clínicas afiliadas</div>
               <div class="value" id="profileAssocClinics">Cargando clínicas asociadas...</div>
             </div>
             <div class="info-row">
-              <div class="left"><span class="icon-mini"></span> Preferred contact hours</div>
+              <div class="left"><span class="icon-mini"></span> Horario de contacto</div>
               <div class="value" contenteditable="true" data-field="horario_contacto">9:00 AM - 6:00 PM</div>
               <button class="btn-outline" onclick="editField(this)">Editar</button>
             </div>
@@ -218,7 +206,7 @@
             <div id="myPetsList">
               <!-- generado desde tabla pets WHERE owner_id = usuario vía renderMyPets() -->
             </div>
-            <button class="add-new-pet-btn" id="addNewPetBtn2">+ Add New Pet</button>
+            <button class="add-new-pet-btn" id="addNewPetBtn2">+ Agregar mascota</button>
             <!-- POST /api/pets -->
           </section>
 
@@ -229,7 +217,7 @@
             <div class="settings-row" onclick="toggleDarkMode()"><div class="left">Apariencia</div><span class="value" id="appearanceValue">Claro</span><span>›</span></div>
             <div class="settings-row" onclick="openLanguageModal()"><div class="left">Idioma</div><span class="value" id="languageValue">Inglés</span><span>›</span></div>
             <div class="settings-row" onclick="openPrivacyModal()"><div class="left">Configuración de privacidad</div><span>›</span></div>
-            <div class="settings-row" onclick="openHelpModal()"><div class="left"> Help Center</div><span>›</span></div>
+            <div class="settings-row" onclick="openHelpModal()"><div class="left"> Centro de ayuda</div><span>›</span></div>
             <!-- cada fila -> conectar persistencia real en tabla users_settings -->
           </section>
         </div>
@@ -243,7 +231,7 @@
       <div class="filter-tabs">
         <button class="filter-tab active" onclick="filterNotif(this)">Todos</button>
         <button class="filter-tab" onclick="filterNotif(this)">Recordatorios</button>
-        <button class="filter-tab" onclick="filterNotif(this)">Sin registrar</button>
+        <button class="filter-tab" onclick="filterNotif(this)">No leídas</button>
         <!-- filtros -> GET /api/notifications?type= -->
       </div>
 
@@ -358,7 +346,7 @@
           <h1>Horario de la mascota</h1>
           <p>Lleva el control de todos los eventos y citas importantes de tu mascota.</p>
         </div>
-        <button class="btn-primary" id="newEventBtn">+ New Event</button>
+        <button class="btn-primary" id="newEventBtn">+ Nuevo evento</button>
         <!-- abre formulario POST /api/events {titulo, fecha, hora, lugar, tipo, mascota_id} -->
       </div>
 
@@ -367,17 +355,17 @@
           <div class="cal-toolbar">
             <div class="cal-tabs">
               <button class="cal-tab active" onclick="setCalFilter(this,'all')">📅 Todos</button>
-              <button class="cal-tab" onclick="setCalFilter(this,'event')"><span class="dot-yellow"></span> Events</button>
-              <button class="cal-tab" onclick="setCalFilter(this,'appointment')"><span class="dot-blue"></span> Appointments</button>
+              <button class="cal-tab" onclick="setCalFilter(this,'event')"><span class="dot-yellow"></span> Eventos</button>
+              <button class="cal-tab" onclick="setCalFilter(this,'appointment')"><span class="dot-blue"></span> Citas</button>
             </div>
           </div>
           <div class="cal-toolbar">
-            <div class="cal-nav"><button onclick="changeMonth(-1)">‹</button> <span id="calMonthLabel">Enero 2025</span> <button onclick="changeMonth(1)">›</button></div>
+            <div class="cal-nav"><button onclick="changeMonth(-1)">‹</button> <span id="calMonthLabel"></span> <button onclick="changeMonth(1)">›</button></div>
             <div class="view-toggle">
               <button onclick="goToToday()">Hoy</button>
               <button class="active" onclick="showToast('Mes view')">Mes</button>
-              <button onclick="showToast('Semana view is coming soon — hook it up when you add per-week queries')">Semana</button>
-              <button onclick="showToast('Lista view is coming soon — hook it up when you add a flat events query')">Lista</button>
+              <button onclick="showToast('La vista "Semana" estará disponible pronto.')">Semana</button>
+              <button onclick="showToast('La vista "Lista" estará disponible pronto.')">Lista</button>
             </div>
           </div>
 
@@ -417,8 +405,8 @@
           <div class="side-card">
             <h3>Tipos de evento</h3>
             <div class="event-types">
-              <div class="row"><span class="dot-yellow"></span> Events</div>
-              <div class="row"><span class="dot-blue"></span> Appointments</div>
+              <div class="row"><span class="dot-yellow"></span> Eventos</div>
+              <div class="row"><span class="dot-blue"></span> Citas</div>
             </div>
           </div>
         </div>
@@ -430,7 +418,7 @@
     ======================================================== -->
     <section class="view" id="view-petwall">
       <div class="page-title">
-        <h1>The Muro de mascotas ♡</h1>
+        <h1>Muro de mascotas ♡</h1>
         <p>Un espacio para compartir, aprender y conectar con amantes de las mascotas.</p>
       </div>
 

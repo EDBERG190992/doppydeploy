@@ -377,7 +377,7 @@ a{color:inherit;}
 .cal-nav{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;}
 .cal-nav button{width:32px;height:32px;border-radius:10px;border:1px solid var(--card-border);background:var(--card);font-size:16px;}
 .cal-nav button:hover{background:var(--blue-50);color:var(--blue);}
-#calMonthLabel{min-width:150px;text-align:center;text-transform:capitalize;}
+#calMonthLabel{min-width:150px;text-align:center;}
 .view-toggle{display:flex;border:1px solid var(--card-border);border-radius:10px;overflow:hidden;background:var(--card);}
 .view-toggle button{border:none;background:none;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink-2);border-right:1px solid var(--card-border);}
 .view-toggle button:last-child{border-right:none;}
@@ -412,7 +412,7 @@ a{color:inherit;}
 .disc-item button:disabled{opacity:.6;cursor:default;}
 .del-ev{border:none;background:none;color:var(--text-muted);font-size:14px;padding:2px 4px;}
 .del-ev:hover{color:var(--red);}
-.mini-cal-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:10px;text-transform:capitalize;}
+.mini-cal-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:10px;}
 .mini-cal-head button{width:26px;height:26px;border-radius:8px;border:1px solid var(--card-border);background:var(--card);}
 .mini-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;}
 .mini-cal-grid .dow{font-size:10px;font-weight:700;color:var(--text-muted);padding:3px 0;}

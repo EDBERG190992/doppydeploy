@@ -42,7 +42,8 @@ async function loadCurrentAdminContext(){
     // sin tener que pegar nada a mano cuál es la sesión activa en este navegador.
     console.log('[Doppy][sesión activa] auth_user_id:', user?.id || '(sin sesión)', '| email:', user?.email || '(sin sesión)');
     if (authErr || !user) {
-      console.warn('[Doppy] No active session — using demo clinic (id 1). Sign in via logindv to see real data.');
+      // Sin sesión: al login de clínicas, en vez de mostrar una clínica de ejemplo.
+      window.location.replace('logindv.html');
       return;
     }
     const { data: clinic, error } = await supabaseClient
@@ -51,7 +52,9 @@ async function loadCurrentAdminContext(){
       .eq('auth_user_id', user.id)
       .maybeSingle();
     if (error || !clinic) {
-      console.warn('[Doppy] Logged-in user has no matching row in "veterinary" — using demo clinic (id 1).', error);
+      // La cuenta no es de una clínica: de vuelta al login.
+      console.warn('[Doppy] La cuenta no tiene una fila en "veterinary".', error);
+      window.location.replace('logindv.html');
       return;
     }
     CURRENT_VETERINARY_ID = clinic.id_veterinary;
@@ -62,7 +65,7 @@ async function loadCurrentAdminContext(){
 }
 
 function applyAdminContextToUI(){
-  const clinicNombre = currentAdminContext.clinicNombre || 'Demo Clínica (not signed in)';
+  const clinicNombre = currentAdminContext.clinicNombre || 'Clínica';
   const email = currentAdminContext.email || '—';
   const initials = clinicNombre.split(' ').map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'AD';
 
@@ -104,11 +107,11 @@ const translations = {
     filters: { more: 'More filters', clear: 'Limpiar' },
     pets: { table: { pet: 'Pet', species: 'Especie', breed: 'Raza', owner: 'Dueño', vet: 'Veterinario', vaccination: 'Vacunación', nextVisit: 'Próxima visita', actions: 'Acciones' } },
     config: { title: 'Configuración', subtitle: 'Gestiona y personaliza tu clínica y la plataforma Doppy.', clinicInfo: 'Información de la clínica', name: 'Nombre de la clínica', address: 'Dirección', city: 'Ciudad', province: 'Provincia', postalCódigo: 'Código postal', phone: 'Teléfono', email: 'Correo', website: 'Sitio web', language: 'Idioma', save: 'Guardar cambios', cancel: 'Cancelar', plan: 'Tu plan actual', planProfessional: 'Plan Profesional', users: 'Usuarios', patients: 'Pacientes', nextCharge: 'Próximo cobro', managePlan: 'Gestionar suscripción', help: '¿Necesitas ayuda?', helpText: 'Nuestro equipo está listo para ayudarte con cualquier duda.', contactSupport: 'Contactar soporte', toast: { saveSuccess: '✅ Changes saved successfully', discardChanges: 'Changes discarded', managePlan: 'Opening subscription management', contactSupport: 'Connecting to support…' } },
-    states: { upToDate: 'Al día', upcoming: 'Próxima', overdue: 'Vencido', active: 'Activo', pending: 'Pendiente', expired: 'Expired', vacation: 'De vacaciones', inactive: 'Inactivo' },
+    states: { upToDate: 'Al día', upcoming: 'Próxima', overdue: 'Vencido', active: 'Activo', pending: 'Pendiente', expired: 'Vencido', vacation: 'De vacaciones', inactive: 'Inactivo' },
     common: { ok: 'OK' }
   }
 };
-let currentLang = localStorage.getItem('doppyLang') || 'en';
+let currentLang = localStorage.getItem('doppyLang') || 'es';
 
 function getTranslation(key, fallback) {
   const lang = translations[currentLang] ? currentLang : 'en';
@@ -229,7 +232,7 @@ const __BODY_TEMPLATE__ = () => `
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-head"><h3>Actividad reciente</h3><button class="link" onclick="toast('Showing full activity history')">Ver todo</button></div>
+            <div class="card-head"><h3>Actividad reciente</h3><button class="link" onclick="toast('Mostrando todo el historial de actividad')">Ver todo</button></div>
             <div id="activityList"></div>
           </div>
           <div class="card">
@@ -274,8 +277,8 @@ const __BODY_TEMPLATE__ = () => `
         <div class="page-head">
           <div><h1 data-i18n="patients.title">Pacientes (Pets)</h1><p data-i18n="patients.subtitle">Gestiona y revisa todas las mascotas registradas en tu clínica.</p></div>
           <div class="head-actions">
-            <button class="btn" onclick="toast('Select a CSV file to import pets')">${ICON.upload} Import</button>
-            <button class="btn" onclick="toast('Exporting patient list to CSV…')">${ICON.download} Export</button>
+            <button class="btn" onclick="toast('Selecciona un archivo CSV para importar mascotas')">${ICON.upload} Import</button>
+            <button class="btn" onclick="toast('Exportando la lista de pacientes a CSV…')">${ICON.download} Export</button>
           </div>
         </div>
         <div class="stats">
@@ -328,7 +331,7 @@ const __BODY_TEMPLATE__ = () => `
         </div>
 
         <div class="quick-grid quick-grid-4" style="margin-top:18px;">
-          <button class="quick-btn" style="background:#fff;border:1px solid var(--line);" onclick="document.getElementById('petSearch').focus();toast('Type to search for a pet')"><div class="qicon" style="background:var(--green-100);"></div><b>Buscar mascota</b><span>Buscar una mascota rápido</span></button>
+          <button class="quick-btn" style="background:#fff;border:1px solid var(--line);" onclick="document.getElementById('petSearch').focus();toast('Escribe para buscar una mascota')"><div class="qicon" style="background:var(--green-100);"></div><b>Buscar mascota</b><span>Buscar una mascota rápido</span></button>
           <button class="quick-btn" style="background:#fff;border:1px solid var(--line);" onclick="go('afiliaciones')"><div class="qicon" style="background:var(--amber-100);"></div><b>Ver afiliaciones</b><span>Gestionar códigos de dueños</span></button>
           <button class="quick-btn" style="background:#fff;border:1px solid var(--line);" onclick="go('personal')"><div class="qicon" style="background:var(--purple-100);"></div><b>Ver personal</b><span>Revisar el equipo veterinario</span></button>
         </div>
@@ -363,7 +366,7 @@ const __BODY_TEMPLATE__ = () => `
             </table></div>
             <div class="table-foot">
               <span id="afilCount"></span>
-              <div class="pager"><button>‹</button><button class="active">1</button><button onclick="toast('Loading page 2…')">2</button><button onclick="toast('Loading page 3…')">3</button><span>…</span><button onclick="toast('Loading page 5…')">5</button><button>›</button></div>
+              <div class="pager"><button>‹</button><button class="active">1</button><button onclick="toast('Cargando página 2…')">2</button><button onclick="toast('Cargando página 3…')">3</button><span>…</span><button onclick="toast('Cargando página 5…')">5</button><button>›</button></div>
             </div>
           </div>
 
@@ -385,8 +388,8 @@ const __BODY_TEMPLATE__ = () => `
         <div class="page-head">
           <div><h1>Personal</h1><p>Gestiona el equipo veterinario y el personal de tu clínica.</p></div>
           <div class="head-actions">
-            <button class="btn" onclick="toast('Invitation sent by email')">${ICON.invite} Invite Member</button>
-            <button class="btn" onclick="toast('Exporting staff list…')">${ICON.download} Export List</button>
+            <button class="btn" onclick="toast('Invitación enviada por correo')">${ICON.invite} Invite Member</button>
+            <button class="btn" onclick="toast('Exportando la lista del personal…')">${ICON.download} Export List</button>
             <button class="btn primary" onclick="openVetModal()">${ICON.plus} Agregar veterinario</button>
           </div>
         </div>
@@ -487,7 +490,7 @@ const __BODY_TEMPLATE__ = () => `
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-head"><h3>Pacientes nuevos por mes</h3><button class="link" onclick="toast('Showing full monthly detail')">Ver detalle</button></div>
+            <div class="card-head"><h3>Pacientes nuevos por mes</h3><button class="link" onclick="toast('Mostrando el detalle mensual completo')">Ver detalle</button></div>
             <div style="height:260px;"><canvas id="chartMonthly"></canvas></div>
           </div>
           <div class="card">
@@ -642,7 +645,7 @@ const statCounters = { activos: 0, total: 0 };
 
 function requireSupabase(){
   if (!supabaseClient) {
-    toast('⚠️ Not connected to Supabase — check SUPABASE_KEY and your internet connection');
+    toast('⚠️ Sin conexión con Supabase. Revisa tu conexión a internet.');
     return false;
   }
   return true;
@@ -677,7 +680,7 @@ async function loadPets(){
     `)
     .eq('primary_clinic_id', CURRENT_VETERINARY_ID);
 
-  if (error) { console.error('loadPets', error); toast('Error loading patients'); pets = []; return; }
+  if (error) { console.error('loadPets', error); toast('Error al cargar los pacientes'); pets = []; return; }
 
   pets = (data || []).map(p => {
     const dueDates = (p.vaccination_record || []).map(v => v.next_due_date).filter(Boolean).sort();
@@ -710,7 +713,7 @@ async function loadVets(){
     .select('id, nombre, rol, specialty, email, schedule_start, schedule_end, status, license_number')
     .eq('veterinary_id', CURRENT_VETERINARY_ID);
 
-  if (error) { console.error('loadVets', error); toast('Error loading staff'); vets = []; return; }
+  if (error) { console.error('loadVets', error); toast('Error al cargar el personal'); vets = []; return; }
 
   vets = (data || []).map(v => ({
     dbId: v.id,
@@ -737,7 +740,7 @@ async function loadAfiliaciones(){
     .eq('veterinary_id', CURRENT_VETERINARY_ID)
     .order('id', { ascending: false });
 
-  if (error) { console.error('loadAfiliaciones', error); toast('Error loading affiliations'); affiliations = []; expiredAfiliaciones = []; return; }
+  if (error) { console.error('loadAfiliaciones', error); toast('Error al cargar las afiliaciones'); affiliations = []; expiredAfiliaciones = []; return; }
 
   const statusLabel = { active: 'Activo', pending: 'Pendiente', rejected: 'Rechazared', unclaimed: 'Activo', expired: 'Expired' };
 
@@ -861,7 +864,7 @@ async function loadAll(){
     await loadPanelStats();
   } catch (e) {
     console.error('[Doppy] loadAll failed:', e);
-    toast('⚠️ Could not load data from Supabase — showing the app with no data');
+    toast('⚠️ No se pudieron cargar los datos. La app se muestra sin datos.');
   }
   // Estas se llaman pase lo que pase, para que la UI nunca quede vacía/rota.
   renderPets();
@@ -937,9 +940,9 @@ function renderPets(){
       <td>${p.owner}</td><td>${p.vet}</td>
       <td>${vacBadge(p.vac)}</td><td>${p.next}</td>
       <td><div class="row-actions">
-        <button class="icon-btn" title="View" onclick="toast('Opening record for ${p.name}')">${ICON.eye}</button>
-        <button class="icon-btn" title="Medical history" onclick="toast('Opening medical history for ${p.name}')">${ICON.file}</button>
-        <button class="icon-btn" title="Edit" onclick="toast('Editing data for ${p.name}')">${ICON.edit}</button>
+        <button class="icon-btn" title="View" onclick="toast('Abriendo la ficha de ${p.name}')">${ICON.eye}</button>
+        <button class="icon-btn" title="Medical history" onclick="toast('Abriendo el historial médico de ${p.name}')">${ICON.file}</button>
+        <button class="icon-btn" title="Edit" onclick="toast('Editando los datos de ${p.name}')">${ICON.edit}</button>
         <button class="icon-btn" title="Delete patient" onclick="eliminarPaciente(${p.dbId}, '${p.name.replace(/'/g, "\\'")}')">${ICON.more}</button>
       </div></td>
     </tr>
@@ -1007,14 +1010,14 @@ function downloadQR(containerId, filename){
   const img = el?.querySelector('img');
   const canvas = el?.querySelector('canvas');
   const src = img ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
-  if(!src){ toast('The QR code is still being generated, please try again'); return; }
+  if(!src){ toast('El código QR todavía se está generando. Inténtalo de nuevo.'); return; }
   const a = document.createElement('a');
   a.href = src;
   a.download = filename + '.png';
   document.body.appendChild(a);
   a.click();
   a.remove();
-  toast('⬇️ QR code downloaded');
+  toast('⬇️ Código QR descargado');
 }
 
 function shareCódigo(code){
@@ -1023,7 +1026,7 @@ function shareCódigo(code){
     navigator.share({title:'Doppy affiliation code', text:shareText}).catch(()=>{});
   } else if(navigator.clipboard){
     navigator.clipboard.writeText(shareText);
-    toast('🔗 Share link copied to clipboard');
+    toast('🔗 Enlace copiado al portapapeles');
   } else {
     toast('🔗 ' + shareText);
   }
@@ -1036,12 +1039,12 @@ function randomCódigo(){
 }
 
 async function eliminarPaciente(petId, petNombre){
-  if (!petId) { toast('No patient linked to this row'); return; }
+  if (!petId) { toast('Esta fila no tiene un paciente vinculado'); return; }
   const confirmed = confirm(`Delete ${petNombre || 'this patient'}? This also removes their vaccination records, appointments and affiliation history. This cannot be undone.`);
   if (!confirmed) return;
   if (!requireSupabase()) return;
   const { error } = await supabaseClient.from('pets').delete().eq('id', petId);
-  if (error) { console.error('eliminarPaciente', error); toast('Error deleting patient'); return; }
+  if (error) { console.error('eliminarPaciente', error); toast('Error al eliminar el paciente'); return; }
   toast(`🗑️ ${petNombre || 'Patient'} deleted`);
   await Promise.all([loadPets(), loadAfiliaciones(), loadPanelStats()]);
   renderPets(); renderAfiliaciones(); renderPanelTables();
@@ -1062,7 +1065,7 @@ async function generarCodigo(){
     expiration_date: expiration.toISOString().slice(0, 10),
     generated_by: CURRENT_STAFF_ID
   });
-  if (error) { console.error('generarCodigo', error); toast('Error generating code'); return; }
+  if (error) { console.error('generarCodigo', error); toast('Error al generar el código'); return; }
   toast(`🏷️ Código ${code} generated successfully`);
   await loadAfiliaciones();
   afilTab = 'activos';
@@ -1078,7 +1081,7 @@ async function regenerarCodigo(oldCódigo){
   const { error } = await supabaseClient.from('affiliations')
     .update({ code: newCódigo, current_uses: 0, status: 'unclaimed' })
     .eq('id', item.dbId);
-  if (error) { console.error('regenerarCodigo', error); toast('Error regenerating code'); return; }
+  if (error) { console.error('regenerarCodigo', error); toast('Error al regenerar el código'); return; }
   toast(`🔄 Código regenerated: ${newCódigo}`);
   await loadAfiliaciones();
   renderAfiliaciones();
@@ -1144,12 +1147,12 @@ async function aprobarSolicitud(id){
 
   const { data: afil, error: findErr } = await supabaseClient.from('affiliations')
     .select('pet_id, current_uses').eq('id', id).maybeSingle();
-  if (findErr || !afil) { console.error('aprobarSolicitud (find)', findErr); toast('Error approving request'); return; }
+  if (findErr || !afil) { console.error('aprobarSolicitud (find)', findErr); toast('Error al aprobar la solicitud'); return; }
 
   const { error } = await supabaseClient.from('affiliations')
     .update({ status: 'active', resolved_at: new Date().toISOString(), current_uses: (afil.current_uses || 0) + 1 })
     .eq('id', id);
-  if (error) { console.error('aprobarSolicitud', error); toast('Error approving request'); return; }
+  if (error) { console.error('aprobarSolicitud', error); toast('Error al aprobar la solicitud'); return; }
 
   // Vincular la mascota a esta clínica Y al veterinario elegido para que
   // aparezca en Pacientes con su doctor asignado, no solo con la clínica.
@@ -1160,7 +1163,7 @@ async function aprobarSolicitud(id){
     if (petErr) console.error('aprobarSolicitud (link pet)', petErr);
   }
 
-  toast('✅ Request approved');
+  toast('✅ Solicitud aprobada');
   await Promise.all([loadSolicitudes(), loadAfiliaciones(), loadPets(), loadPanelStats()]);
   renderSolicitudes(); renderAfiliaciones(); renderPets(); renderPanelTables();
 }
@@ -1170,8 +1173,8 @@ async function rechazarSolicitud(id){
   const { error } = await supabaseClient.from('affiliations')
     .update({ status: 'rejected', resolved_at: new Date().toISOString() })
     .eq('id', id);
-  if (error) { console.error('rechazarSolicitud', error); toast('Error rejecting request'); return; }
-  toast('❌ Request rejected');
+  if (error) { console.error('rechazarSolicitud', error); toast('Error al rechazar la solicitud'); return; }
+  toast('❌ Solicitud rechazada');
   await Promise.all([loadSolicitudes(), loadPanelStats()]);
   renderSolicitudes();
 }
@@ -1188,16 +1191,16 @@ async function recibirSolicitudAfiliacion(code, idClient, petId){
   const { data: match, error: findErr } = await supabaseClient.from('affiliations')
     .select('id, status').eq('code', code).maybeSingle();
   if (findErr || !match) { toast(`⚠️ Código ${code} is not valid or no longer exists`); return; }
-  if (match.status === 'pending') { toast('There is already a pending request for this code'); return; }
+  if (match.status === 'pending') { toast('Ya hay una solicitud pendiente para este código'); return; }
 
   const { error } = await supabaseClient.from('affiliations').update({
     status: 'pending', id_client: idClient, pet_id: petId, requested_at: new Date().toISOString()
   }).eq('id', match.id);
-  if (error) { console.error('recibirSolicitudAfiliacion', error); toast('Error registering the request'); return; }
+  if (error) { console.error('recibirSolicitudAfiliacion', error); toast('Error al registrar la solicitud'); return; }
 
   await loadSolicitudes();
   renderSolicitudes();
-  toast(`📷 New affiliation request received for code ${code}`);
+  toast(`📷 Nueva solicitud de afiliación con el código ${code}`);
 }
 window.recibirSolicitudAfiliacion = recibirSolicitudAfiliacion;
 
@@ -1223,8 +1226,8 @@ function renderVets(){
       <td>${statusBadge(v.status)}</td>
       <td><div class="row-actions">
         <button class="icon-btn" title="View profile" onclick="showVetDetails('${v.mv}')">${ICON.eye}</button>
-        <button class="icon-btn" title="Edit" onclick="toast('Editing profile for ${v.name}')">${ICON.edit}</button>
-        <button class="icon-btn" title="More" onclick="toast('More actions for ${v.name}')">${ICON.more}</button>
+        <button class="icon-btn" title="Edit" onclick="toast('Editando el perfil de ${v.name}')">${ICON.edit}</button>
+        <button class="icon-btn" title="More" onclick="toast('Más acciones para ${v.name}')">${ICON.more}</button>
       </div></td>
     </tr>
   `).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No hay veterinarios que coincidan.</td></tr>`;
@@ -1247,10 +1250,10 @@ function showVetDetails(mv){
     <div class="kv"><span>Horario</span><span>${v.schedule}</span></div>
     <div class="kv"><span>Pacientes asignados</span><span>${v.patients}</span></div>
     <div style="display:flex;gap:8px;margin-top:14px;">
-      <button class="btn" style="flex:1;justify-content:center;" onclick="toast('Opening profile editor')">Editar perfil</button>
-      <button class="btn" style="flex:1;justify-content:center;" onclick="toast('Message sent to ${v.name}')">Enviar mensaje</button>
+      <button class="btn" style="flex:1;justify-content:center;" onclick="toast('Abriendo el editor de perfil')">Editar perfil</button>
+      <button class="btn" style="flex:1;justify-content:center;" onclick="toast('Mensaje enviado a ${v.name}')">Enviar mensaje</button>
     </div>
-    <button class="btn danger" style="width:100%;margin-top:8px;" onclick="toast('Account for ${v.name} deactivated')">Desactivar cuenta</button>
+    <button class="btn danger" style="width:100%;margin-top:8px;" onclick="toast('Cuenta de ${v.name} desactivada')">Desactivar cuenta</button>
   `;
 }
 
@@ -1328,13 +1331,13 @@ async function submitVet(){
     schedule_start: start, schedule_end: end,
     veterinary_id: CURRENT_VETERINARY_ID, status: 'active'
   });
-  if (error) { console.error('submitVet', error); toast('Error adding veterinarian'); return; }
+  if (error) { console.error('submitVet', error); toast('Error al agregar el veterinario'); return; }
 
   closeModal('vetModalBg');
   ['mVetNombre','mVetSpec','mVetCorreo'].forEach(id => document.getElementById(id).value = '');
   await Promise.all([loadVets(), loadPanelStats()]);
   renderVets(); renderPanelTables(); populateVetSelect();
-  toast(`✅ ${name} was added to the team`);
+  toast(`✅ ${name} se agregó al equipo`);
 }
 
 /* ============ PATIENTS ============ */
@@ -1369,7 +1372,7 @@ async function submitPet(){
   let ownerId = null;
   if (ownerCorreo) {
     const { data: ownerMatch } = await supabaseClient.from('users').select('id_client').eq('email', ownerCorreo).maybeSingle();
-    if (!ownerMatch) { toast(`⚠️ No owner found with email ${ownerCorreo}. The pet will be registered without an owner.`); }
+    if (!ownerMatch) { toast(`⚠️ No hay ningún dueño con el correo ${ownerCorreo}. La mascota se registrará sin dueño.`); }
     ownerId = ownerMatch?.id_client || null;
   }
 
@@ -1377,7 +1380,7 @@ async function submitPet(){
     pet_name: name, petTypes: species, pet_breed: breed,
     owner_id: ownerId, primary_clinic_id: CURRENT_VETERINARY_ID
   }).select().single();
-  if (error) { console.error('submitPet', error); toast('Error registering pet'); return; }
+  if (error) { console.error('submitPet', error); toast('Error al registrar la mascota'); return; }
 
   if (date && inserted) {
     const vetId = document.getElementById('mPetVet').value || null;
@@ -1391,7 +1394,7 @@ async function submitPet(){
   ['mPetNombre','mPetRaza','mPetDueño','mPetDate'].forEach(id => document.getElementById(id).value = '');
   await Promise.all([loadPets(), loadPanelStats()]);
   renderPets();
-  toast(`✅ ${name} was registered successfully`);
+  toast(`✅ ${name} se registró con éxito`);
 }
 
 /* ============ DASHBOARD ============ */
@@ -1668,7 +1671,7 @@ async function renderReportes(){
 }
 
 function exportarReportePDF(){
-  if(typeof window.jspdf === 'undefined'){ toast('Could not load the PDF generator'); return; }
+  if(typeof window.jspdf === 'undefined'){ toast('No se pudo cargar el generador de PDF'); return; }
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit:'pt', format:'a4' });
   const margin = 40;
@@ -1711,11 +1714,11 @@ function exportarReportePDF(){
   });
 
   doc.save(`doppy-report-${Date.now()}.pdf`);
-  toast('📄 PDF report downloaded');
+  toast('📄 Reporte PDF descargado');
 }
 
 function generarReporteDetallado(){
-  if(typeof window.jspdf === 'undefined'){ toast('Could not load the PDF generator'); return; }
+  if(typeof window.jspdf === 'undefined'){ toast('No se pudo cargar el generador de PDF'); return; }
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit:'pt', format:'a4' });
   const margin = 40;
@@ -1749,7 +1752,7 @@ function generarReporteDetallado(){
   solicitudes.forEach(s => addLine(`• ${s.nombre} (${s.email}) — code ${s.code} — ${s.time}`));
 
   doc.save(`doppy-detailed-report-${Date.now()}.pdf`);
-  toast('📄 Detailed report generated and downloaded');
+  toast('📄 Reporte detallado generado y descargado');
 }
 
 /* ============ NAVIGATION ============ */
@@ -1786,7 +1789,7 @@ async function loadClínicaConfiguración(){
     .select('*')
     .eq('id_veterinary', CURRENT_VETERINARY_ID)
     .maybeSingle();
-  if (error || !clinic) { console.error('loadClínicaConfiguración', error); toast('Error loading clinic settings'); return; }
+  if (error || !clinic) { console.error('loadClínicaConfiguración', error); toast('Error al cargar la configuración de la clínica'); return; }
   lastLoadedClínica = clinic;
 
   setValue('cfgNombre', clinic.clinic_name);
@@ -1857,7 +1860,7 @@ async function guardarConfig(){
   }
 
   const { error } = await supabaseClient.from('veterinary').update(payload).eq('id_veterinary', CURRENT_VETERINARY_ID);
-  if (error) { console.error('guardarConfig', error); toast('Error saving changes'); return; }
+  if (error) { console.error('guardarConfig', error); toast('Error al guardar los cambios'); return; }
 
   currentAdminContext.clinicNombre = payload.clinic_name || currentAdminContext.clinicNombre;
   applyAdminContextToUI();
@@ -1897,12 +1900,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('ddPerfil').classList.remove('open');
   });
   document.getElementById('btnLogout').addEventListener('click', () => {
-    if(confirm('Cerrar sesión of Doppy?')) toast('Session closed. See you soon!');
+    if(confirm('Cerrar sesión of Doppy?')) toast('Sesión cerrada. ¡Hasta pronto!');
   });
   document.getElementById('ddLogout').addEventListener('click', () => {
-    if(confirm('Cerrar sesión of Doppy?')) toast('Session closed. See you soon!');
+    if(confirm('Cerrar sesión of Doppy?')) toast('Sesión cerrada. ¡Hasta pronto!');
   });
-  document.getElementById('btnExplore').addEventListener('click', () => toast('Exploring all of Doppy features…'));
+  document.getElementById('btnExplore').addEventListener('click', () => toast('Explorando todas las funciones de Doppy…'));
   document.getElementById('cfgIdioma')?.addEventListener('change', (e) => setIdioma(e.target.value));
   document.getElementById('globalSearch').addEventListener('input', (e) => {
     const v = e.target.value.trim();
