@@ -1183,7 +1183,7 @@ function renderCalendar(){
   const grid = $('calGrid');
   if(!grid) return;
   const y = calDate.getFullYear(), m = calDate.getMonth();
-  $('calMonthLabel').textContent = calDate.toLocaleDateString('es', { month: 'long', year: 'numeric' });
+  $('calMonthLabel').textContent = mesAnio(calDate);
 
   const byDay = {};
   filteredCalendarItems().forEach(i => { const k = dateKey(new Date(i.date)); (byDay[k] = byDay[k] || []).push(i); });
@@ -1213,7 +1213,7 @@ function renderMiniCalendar(byDay){
   const head = document.querySelector('.mini-cal-head');
   if(!grid || !head) return;
   const y = calDate.getFullYear(), m = calDate.getMonth();
-  head.innerHTML = `<button onclick="changeMonth(-1)">‹</button> ${calDate.toLocaleDateString('es', { month: 'long', year: 'numeric' })} <button onclick="changeMonth(1)">›</button>`;
+  head.innerHTML = `<button onclick="changeMonth(-1)">‹</button> ${mesAnio(calDate)} <button onclick="changeMonth(1)">›</button>`;
   const first = new Date(y, m, 1);
   const start = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
   const todayK = dateKey(new Date());
@@ -1765,6 +1765,12 @@ function showFallbackClinics(){
   emgSelectedClinic = emergencyClinics[0] || null;
   renderEmergencyClinics();
   renderEmergencySelectedClinic();
+}
+
+/* "diciembre de 2026" → "Diciembre de 2026" */
+function mesAnio(d){
+  const t = d.toLocaleDateString('es', { month: 'long', year: 'numeric' });
+  return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
 function distanceKm(a, b){

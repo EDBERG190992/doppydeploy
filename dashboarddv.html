@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Doppy – Veterinary Panel</title>
+<title>Doppy – Panel del veterinario</title>
 <link rel="stylesheet" href="css/dashboarddv.css"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/supabase-client.js"></script>
@@ -74,7 +74,7 @@
         <div class="hero">
           <div>
             <h2>¡Bienvenido de nuevo, Dr. Albert!</h2>
-            <p>Here’s a summary of your clinic today.</p>
+            <p>Este es el resumen de tu clínica hoy.</p>
           </div>
         
         </div>
@@ -131,7 +131,7 @@
             </div>
             <div id="appt-list"></div>
             <div style="text-align:center;margin-top:10px">
-              <span class="link" onclick="nav('calendar')">Ver todo appointments →</span>
+              <span class="link" onclick="nav('calendar')">Ver todas las citas →</span>
             </div>
           </div>
 
@@ -149,7 +149,7 @@
             <div class="cal-days" id="cal-days"></div>
             <div class="timeline-wrap" id="timeline"></div>
             <div style="text-align:center;margin-top:8px">
-              <span class="link" onclick="nav('calendar')">View full calendar →</span>
+              <span class="link" onclick="nav('calendar')">Ver calendario completo →</span>
             </div>
           </div>
 
@@ -227,7 +227,7 @@
         <div class="section-card">
           <div class="section-header">
             <span class="section-title">Mascotas registradas</span>
-            <span class="link" onclick="newPet()">+ New pet</span>
+            <span class="link" onclick="newPet()">+ Nueva mascota</span>
           </div>
           <div class="pets-grid" id="pets-grid"></div>
         </div>
@@ -247,7 +247,7 @@
             <button class="cal-nav-arr" onclick="fcChangeMonth(1)">›</button>
             <span class="cal-next-month" id="fc-next-label"></span>
           </div>
-          <button class="btn-new-appt" onclick="openModal()">＋ New appointment</button>
+          <button class="btn-new-appt" onclick="openModal()">＋ Nueva cita</button>
         </div>
 
         <div class="cal-full-layout">
@@ -345,7 +345,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Notes (optional)</label>
+            <label>Notas (opcional)</label>
             <textarea id="f-notes" maxlength="500" placeholder="Instrucciones especiales, motivo de la visita..."></textarea>
           </div>
           <button class="btn-submit" onclick="saveAppt()">Guardar cita</button>
@@ -364,7 +364,7 @@
               <div class="ftab" onclick="setFeedTab(this,'vet')">Recomendaciones veterinarias</div>
               <div class="ftab" onclick="setFeedTab(this,'community')">Muro de la comunidad</div>
               <div class="ftab" onclick="setFeedTab(this,'events')">Eventos</div>
-              <button class="btn-create-post" onclick="openForumPost()">＋ Create post</button>
+              <button class="btn-create-post" onclick="openForumPost()">＋ Crear publicación</button>
             </div>
 
             <!-- feed -->

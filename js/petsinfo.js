@@ -230,7 +230,7 @@ form.addEventListener('submit', async (e) => {
   console.log('[Doppy][petsinfo] Paso 2: datos validados:', data);
 
   continueBtn.disabled = true;
-  continueBtn.textContent = 'Saving…';
+  continueBtn.textContent = 'Guardando…';
 
   try {
     const isMale = gender === 'Male';

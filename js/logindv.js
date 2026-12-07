@@ -102,7 +102,7 @@ async function login() {
   if (!supabaseClient) { showToast('❌ No se pudo conectar con el servidor.'); return; }
 
   btn.disabled = true;
-  btn.textContent = 'Signing in…';
+  btn.textContent = 'Iniciando sesión…';
 
   try {
     // PASO 1 — Supabase Auth valida email y contraseña
@@ -126,7 +126,7 @@ async function login() {
 
     if (staffErr) {
       console.error('[Doppy] veterinary_staff lookup error:', staffErr);
-      showToast('❌ Could not verify your account. Please try again.');
+      showToast('❌ No pudimos verificar tu cuenta. Inténtalo de nuevo.');
       await supabaseClient.auth.signOut();
       return;
     }
@@ -139,7 +139,7 @@ async function login() {
       localStorage.setItem('vetStaffId',      staffRow.id);
       localStorage.setItem('vetVeterinaryId', staffRow.veterinary_id);
       localStorage.setItem('accountType',     'staff');
-      showToast('✅ Welcome back, ' + (staffRow.nombre || name) + '!');
+      showToast('✅ ¡Bienvenido de nuevo, ' + (staffRow.nombre || name) + '!');
       setTimeout(() => { window.location.href = 'dashboarddv.html'; }, 500);
       return;
     }
@@ -153,7 +153,7 @@ async function login() {
 
     if (clinicErr) {
       console.error('[Doppy] veterinary lookup error:', clinicErr);
-      showToast('❌ Could not verify your account. Please try again.');
+      showToast('❌ No pudimos verificar tu cuenta. Inténtalo de nuevo.');
       await supabaseClient.auth.signOut();
       return;
     }
@@ -165,13 +165,13 @@ async function login() {
       localStorage.setItem('userId',        user.id);
       localStorage.setItem('vetClinicId',   clinicRow.id_veterinary);
       localStorage.setItem('accountType',   'clinic');
-      showToast('✅ Welcome back, ' + (clinicRow.clinic_name || name) + '!');
+      showToast('✅ ¡Bienvenido de nuevo, ' + (clinicRow.clinic_name || name) + '!');
       setTimeout(() => { window.location.href = 'dashboardda.html'; }, 500);
       return;
     }
 
     // PASO 4 — No está en ninguna tabla → no es del sistema vet/clinic
-    showToast('❌ No account found. Please contact your administrator.');
+    showToast('❌ No encontramos tu cuenta. Contacta al administrador de tu clínica.');
     await supabaseClient.auth.signOut();
 
   } catch (err) {
