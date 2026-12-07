@@ -200,6 +200,15 @@
   .modal h2{margin:0 0 4px;font-size:19px;}
   .modal p.sub{margin:0 0 18px;color:var(--muted);font-size:13.5px;}
   .modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+  .planes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .plan-opt{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;}
+  .plan-opt.actual{border-color:var(--blue);background:var(--blue-100);}
+  .plan-opt-nombre{font-weight:800;font-size:15px;}
+  .plan-opt-precio{font-weight:700;color:var(--blue);}
+  .plan-opt-desc{color:var(--muted);font-size:12.5px;}
+  .plan-opt ul{list-style:none;padding:0;margin:6px 0 10px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;flex:1;}
+  .plan-opt .btn{width:100%;justify-content:center;}
+  @media (max-width:720px){ .planes-grid{grid-template-columns:1fr;} }
 
   .page{display:none;}
   .page.active{display:block;}

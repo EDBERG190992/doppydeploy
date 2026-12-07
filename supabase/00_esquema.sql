@@ -31,7 +31,7 @@ create table if not exists public.veterinary (
   website           text,
   language          text default 'Español',
   affiliation_code  text,
-  plan              text default 'basic',
+  plan              text default 'light',   -- light | jumbo | tailored
   max_users         int  default 5,
   next_charge_date  date,
   created_at        timestamptz not null default now()

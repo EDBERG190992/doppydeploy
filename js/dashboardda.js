@@ -442,11 +442,11 @@ const __BODY_TEMPLATE__ = () => `
           <div>
             <div class="card" style="margin-bottom:14px;">
               <h3 style="margin-top:0;font-size:15px;" data-i18n="config.plan">Tu plan actual</h3>
-              <div style="font-weight:700;color:var(--amber);margin:8px 0;" id="planNombreLabel">Plan Profesional</div>
+              <div style="font-weight:700;color:var(--amber);margin:8px 0;" id="planNombreLabel">—</div>
               <div class="kv"><span data-i18n="config.users">Usuarios</span><span id="planUsuariosLabel">—</span></div>
               <div class="kv"><span data-i18n="config.patients">Pacientes</span><span id="planPacientesLabel">—</span></div>
               <div class="kv"><span data-i18n="config.nextCharge">Próximo cobro</span><span id="planNextChargeLabel">—</span></div>
-              <button class="btn" style="width:100%;margin-top:12px;" onclick="toast(getTranslation('config.toast.managePlan'))" data-i18n="config.managePlan">Gestionar suscripción</button>
+              <button class="btn" style="width:100%;margin-top:12px;" onclick="abrirPlanes()" data-i18n="config.managePlan">Gestionar suscripción</button>
             </div>
             <div class="card" style="margin-bottom:14px;">
               <h3 style="margin-top:0;font-size:15px;" data-i18n="config.help">¿Necesitas ayuda?</h3>
@@ -573,6 +573,15 @@ const __BODY_TEMPLATE__ = () => `
       <button class="btn" onclick="closeModal('adminModalBg')">Cerrar</button>
       <button class="btn primary" onclick="closeModal('adminModalBg');go('configuracion')">Editar en Configuración</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="planModalBg">
+  <div class="modal" style="max-width:780px;">
+    <h2>Cambiar de plan</h2>
+    <p class="sub">Modo demostración: el plan se guarda en tu clínica, pero no se hace ningún cobro.</p>
+    <div class="planes-grid" id="planesGrid"></div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('planModalBg')">Cerrar</button></div>
   </div>
 </div>
 
@@ -852,7 +861,7 @@ async function loadAll(){
   await loadCurrentAdminContext();
   applyAdminContextToUI();
   try {
-    await Promise.all([loadPets(), loadVets(), loadAfiliaciones(), loadSolicitudes(), loadActivity(), loadNotifications()]);
+    await Promise.all([loadPets(), loadVets(), loadAfiliaciones(), loadSolicitudes(), loadActivity(), loadNotifications(), loadClínicaConfiguración()]);
     await loadPanelStats();
   } catch (e) {
     console.error('[Doppy] loadAll failed:', e);
@@ -1327,6 +1336,10 @@ async function submitVet(){
   const start = document.getElementById('mVetHorarioStart').value || null;
   const end = document.getElementById('mVetHorarioEnd').value || null;
 
+  if (planActual.maxUsers !== null && vets.length >= planActual.maxUsers) {
+    toast(`Tu plan ${PLANES[planActual.key].nombre} permite ${planActual.maxUsers} veterinarios. Cambia de plan en Configuración.`);
+    return;
+  }
   const emailRepetido = emailRaw && vets.some(v => (v.email || '').toLowerCase() === emailRaw);
   if(!checkAllDa([
     ['mVetNombre', !name ? 'Escribe el nombre del veterinario.'
@@ -1796,6 +1809,61 @@ function setValue(id, value){
 
 let lastLoadedClínica = null;
 
+/* ============ PLANES (modo demostración, sin cobro) ============
+   Los mismos tres planes que se venden en la portada. Cambiar de plan solo
+   actualiza la fila de la clínica; no hay pasarela de pago. */
+const PLANES = {
+  light:    { nombre: 'Doppy Light',    precio: '$29 USD/mes', usuarios: 5,  desc: 'Ideal para clínicas pequeñas',
+              incluye: ['Hasta 5 veterinarios', 'Historial médico', 'Control de vacunas', 'Citas y recordatorios'] },
+  jumbo:    { nombre: 'Doppy Jumbo',    precio: '$59 USD/mes', usuarios: 15, desc: 'Para veterinarias en crecimiento',
+              incluye: ['Hasta 15 veterinarios', 'Todo lo de Light', 'Reportes avanzados', 'Soporte prioritario'] },
+  tailored: { nombre: 'Doppy Tailored', precio: 'Cotización personalizada', usuarios: null, desc: 'Para clínicas con varias sedes',
+              incluye: ['Veterinarios sin límite', 'Todo lo de Jumbo', 'Sedes ilimitadas', 'Soporte dedicado'] }
+};
+let planActual = { key: 'light', maxUsers: 5, staff: 0 };
+
+// Las clínicas creadas antes tienen plan "basic": equivale a Light.
+function planDeClinica(plan){
+  const p = String(plan || '').toLowerCase();
+  return PLANES[p] ? p : 'light';
+}
+
+function abrirPlanes(){
+  const grid = document.getElementById('planesGrid');
+  grid.innerHTML = Object.entries(PLANES).map(([key, p]) => {
+    const esActual = key === planActual.key;
+    return `<div class="plan-opt ${esActual ? 'actual' : ''}">
+      <div class="plan-opt-nombre">${p.nombre}</div>
+      <div class="plan-opt-precio">${p.precio}</div>
+      <div class="plan-opt-desc">${p.desc}</div>
+      <ul>${p.incluye.map(i => `<li>✓ ${i}</li>`).join('')}</ul>
+      <button class="btn ${esActual ? '' : 'primary'}" ${esActual ? 'disabled' : ''} onclick="elegirPlan('${key}')">
+        ${esActual ? 'Tu plan actual' : 'Elegir este plan'}</button>
+    </div>`;
+  }).join('');
+  document.getElementById('planModalBg').classList.add('open');
+}
+
+async function elegirPlan(key){
+  if (!requireSupabase() || !PLANES[key]) return;
+  const plan = PLANES[key];
+  if (plan.usuarios !== null && planActual.staff > plan.usuarios) {
+    toast(`Tienes ${planActual.staff} veterinarios y ${plan.nombre} permite ${plan.usuarios}.`);
+    return;
+  }
+  // Próximo cobro simulado: en un mes (Tailored se cotiza aparte).
+  const proximo = new Date(); proximo.setMonth(proximo.getMonth() + 1);
+  const { error } = await supabaseClient.from('veterinary').update({
+    plan: key,
+    max_users: plan.usuarios,
+    next_charge_date: key === 'tailored' ? null : proximo.toISOString().slice(0, 10)
+  }).eq('id_veterinary', CURRENT_VETERINARY_ID);
+  if (error) { console.error('elegirPlan', error); toast('No se pudo cambiar el plan'); return; }
+  closeModal('planModalBg');
+  toast(`✅ Ahora tienes ${plan.nombre} (demostración, sin cobro)`);
+  await loadClínicaConfiguración();
+}
+
 async function loadClínicaConfiguración(){
   if (!requireSupabase()) return;
   const { data: clinic, error } = await supabaseClient
@@ -1822,9 +1890,10 @@ async function loadClínicaConfiguración(){
     supabaseClient.from('pets').select('id', { count: 'exact', head: true }).eq('primary_clinic_id', CURRENT_VETERINARY_ID)
   ]);
 
-  const planNombre = clinic.plan ? clinic.plan.charAt(0).toUpperCase() + clinic.plan.slice(1) : 'Basic';
-  setText('planNombreLabel', 'Plan ' + ({ Basic: 'Básico', Pro: 'Pro', Professional: 'Profesional' }[planNombre] || planNombre));
-  setText('planUsuariosLabel', `${staffCount ?? 0} / ${clinic.max_users ?? '—'}`);
+  const planKey = planDeClinica(clinic.plan);
+  planActual = { key: planKey, maxUsers: PLANES[planKey].usuarios, staff: staffCount ?? 0 };
+  setText('planNombreLabel', PLANES[planKey].nombre);
+  setText('planUsuariosLabel', `${staffCount ?? 0} / ${PLANES[planKey].usuarios ?? 'sin límite'}`);
   setText('planPacientesLabel', (petsCount ?? 0).toLocaleString('es'));
   setText('planNextChargeLabel', clinic.next_charge_date
     ? new Date(clinic.next_charge_date).toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' })
