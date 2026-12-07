@@ -617,6 +617,8 @@ const ICON = {
   eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
   edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>`,
   more: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`,
+  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`,
+  ban: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>`,
   menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`
 };
 
@@ -966,7 +968,7 @@ function renderPets(){
         <button class="icon-btn" title="Ver ficha" onclick="toast('Abriendo la ficha de ${p.name}')">${ICON.eye}</button>
         <button class="icon-btn" title="Historial médico" onclick="toast('Abriendo el historial médico de ${p.name}')">${ICON.file}</button>
         <button class="icon-btn" title="Editar" onclick="toast('Editando los datos de ${p.name}')">${ICON.edit}</button>
-        <button class="icon-btn" title="Eliminar paciente" onclick="eliminarPaciente(${p.dbId}, '${p.name.replace(/'/g, "\\'")}')">${ICON.more}</button>
+        <button class="icon-btn" title="Eliminar paciente" style="color:var(--red);" onclick="eliminarPaciente(${p.dbId}, '${p.name.replace(/'/g, "\\'")}')">${ICON.trash}</button>
       </div></td>
     </tr>
   `).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No se encontraron mascotas con esos filtros.</td></tr>`;
@@ -997,7 +999,7 @@ function renderAfiliaciones(){
       <td><div class="row-actions">
         <button class="icon-btn" title="Ver detalles" onclick="showCódigoDetails('${a.code}')">${ICON.eye}</button>
         <button class="icon-btn" title="Regenerar código" onclick="regenerarCodigo('${a.code}')">${ICON.edit}</button>
-        <button class="icon-btn" title="Eliminar paciente" onclick="eliminarPaciente(${a.petId || 'null'}, '${(a.petNombre || '').replace(/'/g, "\\'")}')">${ICON.more}</button>
+        <button class="icon-btn" title="Desactivar código" onclick="desactivarCodigo('${a.code}')">${ICON.ban}</button>
       </div></td>
     </tr>
   `).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No hay códigos que coincidan con tu búsqueda.</td></tr>`;
@@ -1068,9 +1070,21 @@ async function eliminarPaciente(petId, petNombre){
   if (!requireSupabase()) return;
   const { error } = await supabaseClient.from('pets').delete().eq('id', petId);
   if (error) { console.error('eliminarPaciente', error); toast('Error al eliminar el paciente'); return; }
-  toast(`🗑️ ${petNombre || 'Patient'} deleted`);
+  toast(`🗑️ ${petNombre || 'El paciente'} se eliminó`);
   await Promise.all([loadPets(), loadAfiliaciones(), loadPanelStats()]);
   renderPets(); renderAfiliaciones(); renderPanelTables();
+}
+
+/* Desactiva un código de afiliación: deja de servir para nuevas solicitudes.
+   No toca a las mascotas que ya se afiliaron con él. */
+async function desactivarCodigo(code){
+  if (!code || !requireSupabase()) return;
+  if (!confirm(`¿Desactivar el código ${code}? Ya no servirá para nuevas afiliaciones. Las mascotas que ya se afiliaron con él siguen en tu clínica.`)) return;
+  const { error } = await supabaseClient.from('affiliations').update({ status: 'expired' }).eq('code', code).eq('veterinary_id', CURRENT_VETERINARY_ID);
+  if (error) { console.error('desactivarCodigo', error); toast('No se pudo desactivar el código'); return; }
+  toast(`Código ${code} desactivado`);
+  await loadAfiliaciones();
+  renderAfiliaciones();
 }
 
 /* ============ AFFILIATIONS: ACCIONES CONTRA SUPABASE ============ */
