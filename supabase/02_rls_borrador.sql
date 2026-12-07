@@ -161,10 +161,9 @@ create policy "users: autores del muro visibles" on public.users
   for select to authenticated using (
     exists (select 1 from public.posts po where po.author_type = 'owner' and po.author_id = users.id_client)
   );
--- DECIDIR: dashboardda.js → submitPet() busca dueños por correo en TODA la
--- tabla. Con estas políticas esa búsqueda no encuentra a quien no sea ya
--- dueño/solicitante de la clínica. Opción segura: otra función RPC que
--- reciba el correo y devuelva solo el id_client.
+-- RESUELTO: dashboardda.js → submitPet() buscaba dueños por correo en TODA la
+-- tabla, cosa que estas políticas no permiten. Ahora usa la función
+-- doppy_buscar_dueno de 04_buscar_dueno.sql, que solo devuelve el id_client.
 
 -- ---------- pets ----------
 create policy "pets: el dueño ve sus mascotas" on public.pets

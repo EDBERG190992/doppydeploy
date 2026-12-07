@@ -1419,9 +1419,20 @@ async function submitPet(){
 
   let ownerId = null;
   if (ownerCorreo) {
-    const { data: ownerMatch } = await supabaseClient.from('users').select('id_client').eq('email', ownerCorreo).maybeSingle();
-    if (!ownerMatch) { toast(`⚠️ No hay ningún dueño con el correo ${ownerCorreo}. La mascota se registrará sin dueño.`); }
-    ownerId = ownerMatch?.id_client || null;
+    // Con RLS la clínica no puede leer toda la tabla "users": la búsqueda la hace
+    // la función doppy_buscar_dueno (supabase/04_buscar_dueno.sql), que solo
+    // devuelve el id_client. Si esa función todavía no existe en la base, se
+    // usa la consulta directa de antes.
+    const rpc = await supabaseClient.rpc('doppy_buscar_dueno', { p_email: ownerCorreo });
+    if (!rpc.error) {
+      ownerId = rpc.data || null;
+    } else {
+      const fnMissing = rpc.error.code === 'PGRST202' || /could not find the function/i.test(rpc.error.message || '');
+      if (!fnMissing) console.error('doppy_buscar_dueno', rpc.error);
+      const { data: ownerMatch } = await supabaseClient.from('users').select('id_client').eq('email', ownerCorreo).maybeSingle();
+      ownerId = ownerMatch?.id_client || null;
+    }
+    if (!ownerId) { toast(`⚠️ No hay ningún dueño con el correo ${ownerCorreo}. La mascota se registrará sin dueño.`); }
   }
 
   const { data: inserted, error } = await supabaseClient.from('pets').insert({

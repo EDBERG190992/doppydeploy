@@ -73,6 +73,7 @@ select 'posts' as regla, id, title, author_type, post_type from public.posts
     or author_type not in ('owner','staff')
     or (post_type is not null and post_type not in ('community','tip','event','poll'));
 select 'post_likes repetido' as regla, post_id, user_id, count(*) from public.post_likes group by post_id, user_id having count(*) > 1;
+select 'post_comments.content' as regla, id, content from public.post_comments where not (char_length(btrim(content)) between 1 and 500);
 
 -- personal y clínica
 select 'veterinary_staff' as regla, id, nombre, email, schedule_start, schedule_end from public.veterinary_staff
@@ -165,9 +166,9 @@ select pg_temp.doppy_check('posts', 'author_type', 'posts_author_type_chk',
   $c$author_type in ('owner','staff')$c$);
 select pg_temp.doppy_check('posts', 'post_type', 'posts_type_chk',
   $c$post_type is null or post_type in ('community','tip','event','poll')$c$);
--- post_comments: falta confirmar cómo se llama la columna del texto
--- (dashboarddu.js la detecta entre content/comment/text/body/message).
--- Cuando se sepa, agregar aquí: char_length(btrim(<columna>)) between 1 and 500.
+-- post_comments: la columna del texto es "content" (confirmado en 00_esquema.sql).
+select pg_temp.doppy_check('post_comments', 'content', 'comments_content_chk',
+  $c$char_length(btrim(content)) between 1 and 500$c$);
 
 -- personal y clínica --------------------------------------------------
 select pg_temp.doppy_check('veterinary_staff', 'nombre', 'staff_nombre_chk',
@@ -206,10 +207,8 @@ commit;
 --   end loop;
 -- end $$;
 
--- Un código de afiliación no puede repetirse:
--- create unique index if not exists affiliations_code_uq on public.affiliations (code);
--- Un dueño solo puede dar un "me gusta" por publicación:
--- create unique index if not exists post_likes_post_user_uq on public.post_likes (post_id, user_id);
+-- (affiliations.code y post_likes (post_id, user_id) ya son únicos en
+-- 00_esquema.sql, así que no hace falta crear índices extra para ellos.)
 -- No puede haber dos veterinarios con el mismo correo en la misma clínica:
 -- create unique index if not exists staff_clinic_email_uq on public.veterinary_staff (veterinary_id, lower(email)) where email is not null;
 
@@ -226,9 +225,9 @@ commit;
 --              'appt_status_chk','appt_type_chk','appt_notes_chk','afil_code_chk','afil_status_chk','afil_uses_chk',
 --              'posts_title_chk','posts_content_chk','posts_author_type_chk','posts_type_chk','staff_nombre_chk',
 --              'staff_email_chk','staff_schedule_chk','clinic_name_chk','clinic_email_chk','clinic_phone_chk',
---              'clinic_cp_chk','clinic_web_chk')
+--              'clinic_cp_chk','clinic_web_chk','comments_content_chk')
 --   loop
 --     execute format('alter table %s drop constraint %I', r.tabla, r.conname);
 --   end loop;
 -- end $$;
--- drop index if exists public.affiliations_code_uq, public.post_likes_post_user_uq, public.staff_clinic_email_uq;
+-- drop index if exists public.staff_clinic_email_uq;
