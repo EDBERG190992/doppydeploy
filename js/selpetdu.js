@@ -82,8 +82,10 @@ document.querySelectorAll(".pet-card").forEach((card) => {
   });
 });
 
+// Esta página exige sesión iniciada, así que "Atrás" vuelve al panel del dueño
+// (antes mandaba a la página de registro aunque el usuario ya tuviera cuenta).
 backBtn.addEventListener("click", () => {
-  window.location.href = "signupdu.html";
+  window.location.href = "dashboarddu.html";
 });
 
 form.addEventListener("submit", (e) => {

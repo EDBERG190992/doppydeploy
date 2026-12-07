@@ -33,12 +33,12 @@ function nombreDesdeEmail(email){
 
 // Se agregan turtle y lizard para que coincida con las 6 opciones de selpetdu.html.
 const petTypes = {
-  dog:    { image: 'assets/pets/dogd.png', label: 'Dog' },
-  cat:    { image: 'assets/pets/catd.png', label: 'Cat' },
-  bird:   { image: 'assets/pets/parrotd.png', label: 'Bird' },
-  turtle: { image: 'assets/pets/turtled.png', label: 'Turtle' },
-  rabbit: { image: 'assets/pets/rabitd.png', label: 'Rabbit' },
-  lizard: { image: 'assets/pets/lizardd.png', label: 'Lizard' }
+  dog:    { image: 'assets/pets/dogd.png', label: 'Perro', value: 'Dog' },
+  cat:    { image: 'assets/pets/catd.png', label: 'Gato', value: 'Cat' },
+  bird:   { image: 'assets/pets/parrotd.png', label: 'Ave', value: 'Bird' },
+  turtle: { image: 'assets/pets/turtled.png', label: 'Tortuga', value: 'Turtle' },
+  rabbit: { image: 'assets/pets/rabitd.png', label: 'Conejo', value: 'Rabbit' },
+  lizard: { image: 'assets/pets/lizardd.png', label: 'Lagartija', value: 'Lizard' }
 };
 const typeKeys = Object.keys(petTypes);
 
@@ -78,15 +78,12 @@ document.querySelectorAll('.gender-btn').forEach(btn => {
 });
 
 document.getElementById('backBtn').addEventListener('click', () => {
-  if (window.history.length > 1) {
-    window.history.back();
-  } else {
-    showToast('Going back to: Pet Type');
-  }
+  // Vuelve a elegir el tipo de mascota.
+  window.location.href = 'selpetdu.html';
 });
 
 document.getElementById('helpBtn').addEventListener('click', () => {
-  showToast('Help center: reach us at support@poppy.app');
+  showToast('¿Necesitas ayuda? Escríbenos a soporte@doppy.app');
 });
 
 /* ---- Resolver el id_client (owner) del dueño logueado ---- */
@@ -221,7 +218,7 @@ form.addEventListener('submit', async (e) => {
   const ageUnit = document.getElementById('ageUnit').value === 'years' ? 'years' : 'months';
 
   const data = {
-    type: petTypeLabel.textContent,
+    type: petTypes[typeKeys[currentTypeIndex]].label,
     name: petName.value.trim(),
     age: `${petAge.value} ${ageUnit}`,
     breed: petBreed.value.trim(),
@@ -252,7 +249,8 @@ form.addEventListener('submit', async (e) => {
     }
 
     const petPayload = {
-      petTypes: petTypeLabel.textContent,
+      // Se guarda en inglés (Dog, Cat…): es el valor que espera la base.
+      petTypes: petTypes[typeKeys[currentTypeIndex]].value,
       pet_name: petName.value.trim(),
       pet_age: Number(petAge.value),
       pet_year: isYears,
@@ -288,21 +286,24 @@ form.addEventListener('submit', async (e) => {
 
       console.log('[Doppy][petsinfo] Paso 7: fila insertada con id=' + inserted.id);
       localStorage.setItem('pet_row_id', inserted.id);
+      // Que el panel abra directamente la mascota recién creada.
+      localStorage.setItem('doppy_current_pet_id', inserted.id);
     }
 
     localStorage.removeItem('doppy_pending_pet_type');
-    showToast(`Saved! ${data.name} (${data.type}, ${data.age}, ${data.breed}, ${data.gender})`);
+    showToast(`¡Listo! ${data.name} ya está en Doppy.`);
     console.log('[Doppy][petsinfo] Paso 8: guardado exitoso, redirigiendo...');
 
     setTimeout(() => {
-      window.location.href = 'logindu.html';
+      // Ya tiene sesión: directo a su panel (antes lo mandaba al login otra vez).
+      window.location.href = 'dashboarddu.html';
     }, 900);
 
   } catch (err) {
     showFatalError('Error inesperado: ' + (err && err.message ? err.message : String(err)));
   } finally {
     continueBtn.disabled = false;
-    continueBtn.textContent = 'Continue ›';
+    continueBtn.textContent = 'Continuar ›';
   }
 });
 
