@@ -84,29 +84,29 @@ function applyAdminContextToUI(){
 const translations = {
   en: {
     nav: { dashboard: 'Panel', pacientes: 'Pacientes', personal: 'Personal', afiliaciones: 'Afiliaciones', reportes: 'Informes', config: 'Configuración' },
-    promo: { title: 'Improve every pet’s health 💙', text: 'Descubre todas las funciones que Doppy tiene para tu clínica.', button: 'Saber más' },
+    promo: { title: 'Mejora la salud de cada mascota 💙', text: 'Descubre todas las funciones que Doppy tiene para tu clínica.', button: 'Saber más' },
     logout: 'Cerrar sesión',
-    topbar: { searchPlaceholder: 'Search patients, owners, affiliation codes...', clinic: 'Clínica Veterinaria Happy Paws' },
+    topbar: { searchPlaceholder: 'Buscar pacientes, dueños o códigos...', clinic: 'Clínica' },
     profile: { myPerfil: 'Mi perfil', config: 'Configuración', logout: 'Cerrar sesión' },
     breadcrumbs: { dashboard: 'Panel', patients: 'Pacientes', patientsList: 'Lista de pacientes', config: 'Configuración', clinicInfo: 'Información de la clínica', reports: 'Informes' },
-    patients: { title: 'Pacientes (Pets)', subtitle: 'Gestiona y revisa todas las mascotas registradas en tu clínica.', empty: 'No pets matched those filters.', noResults: 'No results found for this search' },
-    filters: { more: 'More filters', clear: 'Limpiar' },
-    pets: { table: { pet: 'Pet', species: 'Especie', breed: 'Raza', owner: 'Dueño', vet: 'Veterinario', vaccination: 'Vacunación', nextVisit: 'Próxima visita', actions: 'Acciones' } },
-    config: { title: 'Configuración', subtitle: 'Gestiona y personaliza tu clínica y la plataforma Doppy.', clinicInfo: 'Información de la clínica', name: 'Nombre de la clínica', address: 'Dirección', city: 'Ciudad', province: 'Provincia', postalCódigo: 'Código postal', phone: 'Teléfono', email: 'Correo', website: 'Sitio web', language: 'Idioma', save: 'Guardar cambios', cancel: 'Cancelar', plan: 'Tu plan actual', planProfessional: 'Plan Profesional', users: 'Usuarios', patients: 'Pacientes', nextCharge: 'Próximo cobro', managePlan: 'Gestionar suscripción', help: '¿Necesitas ayuda?', helpText: 'Nuestro equipo está listo para ayudarte con cualquier duda.', contactSupport: 'Contactar soporte', toast: { saveSuccess: '✅ Changes saved successfully', discardChanges: 'Changes discarded', managePlan: 'Opening subscription management', contactSupport: 'Connecting to support…' } },
-    states: { upToDate: 'Al día', upcoming: 'Próxima', overdue: 'Vencido', active: 'Activo', pending: 'Pendiente', expired: 'Expired', vacation: 'De vacaciones', inactive: 'Inactivo' },
+    patients: { title: 'Pacientes', subtitle: 'Gestiona y revisa todas las mascotas registradas en tu clínica.', empty: 'Ninguna mascota coincide con esos filtros.', noResults: 'No hay resultados para esta búsqueda' },
+    filters: { more: 'Más filtros', clear: 'Limpiar' },
+    pets: { table: { pet: 'Mascota', species: 'Especie', breed: 'Raza', owner: 'Dueño', vet: 'Veterinario', vaccination: 'Vacunación', nextVisit: 'Próxima visita', actions: 'Acciones' } },
+    config: { title: 'Configuración', subtitle: 'Gestiona y personaliza tu clínica y la plataforma Doppy.', clinicInfo: 'Información de la clínica', name: 'Nombre de la clínica', address: 'Dirección', city: 'Ciudad', province: 'Provincia', postalCódigo: 'Código postal', phone: 'Teléfono', email: 'Correo', website: 'Sitio web', language: 'Idioma', save: 'Guardar cambios', cancel: 'Cancelar', plan: 'Tu plan actual', planProfessional: 'Plan Profesional', users: 'Usuarios', patients: 'Pacientes', nextCharge: 'Próximo cobro', managePlan: 'Gestionar suscripción', help: '¿Necesitas ayuda?', helpText: 'Nuestro equipo está listo para ayudarte con cualquier duda.', contactSupport: 'Contactar soporte', toast: { saveSuccess: '✅ Cambios guardados', discardChanges: 'Cambios descartados', managePlan: 'Abriendo la gestión de la suscripción', contactSupport: 'Conectando con soporte…' } },
+    states: { upToDate: 'Al día', upcoming: 'Próxima', overdue: 'Vencido', active: 'Activo', pending: 'Pendiente', expired: 'Vencido', vacation: 'De vacaciones', inactive: 'Inactivo' },
     common: { ok: 'OK' }
   },
   es: {
     nav: { dashboard: 'Panel', pacientes: 'Pacientes', personal: 'Personal', afiliaciones: 'Afiliaciones', reportes: 'Informes', config: 'Configuración' },
-    promo: { title: 'Improve every pet’s health 💙', text: 'Descubre todas las funciones que Doppy tiene para tu clínica.', button: 'Saber más' },
+    promo: { title: 'Mejora la salud de cada mascota 💙', text: 'Descubre todas las funciones que Doppy tiene para tu clínica.', button: 'Saber más' },
     logout: 'Cerrar sesión',
-    topbar: { searchPlaceholder: 'Search patients, owners, affiliation codes...', clinic: 'Clínica Veterinaria Happy Paws' },
+    topbar: { searchPlaceholder: 'Buscar pacientes, dueños o códigos...', clinic: 'Clínica' },
     profile: { myPerfil: 'Mi perfil', config: 'Configuración', logout: 'Cerrar sesión' },
     breadcrumbs: { dashboard: 'Panel', patients: 'Pacientes', patientsList: 'Lista de pacientes', config: 'Configuración', clinicInfo: 'Información de la clínica', reports: 'Informes' },
-    patients: { title: 'Pacientes (Pets)', subtitle: 'Gestiona y revisa todas las mascotas registradas en tu clínica.', empty: 'No pets matched those filters.', noResults: 'No results found for this search' },
-    filters: { more: 'More filters', clear: 'Limpiar' },
-    pets: { table: { pet: 'Pet', species: 'Especie', breed: 'Raza', owner: 'Dueño', vet: 'Veterinario', vaccination: 'Vacunación', nextVisit: 'Próxima visita', actions: 'Acciones' } },
-    config: { title: 'Configuración', subtitle: 'Gestiona y personaliza tu clínica y la plataforma Doppy.', clinicInfo: 'Información de la clínica', name: 'Nombre de la clínica', address: 'Dirección', city: 'Ciudad', province: 'Provincia', postalCódigo: 'Código postal', phone: 'Teléfono', email: 'Correo', website: 'Sitio web', language: 'Idioma', save: 'Guardar cambios', cancel: 'Cancelar', plan: 'Tu plan actual', planProfessional: 'Plan Profesional', users: 'Usuarios', patients: 'Pacientes', nextCharge: 'Próximo cobro', managePlan: 'Gestionar suscripción', help: '¿Necesitas ayuda?', helpText: 'Nuestro equipo está listo para ayudarte con cualquier duda.', contactSupport: 'Contactar soporte', toast: { saveSuccess: '✅ Changes saved successfully', discardChanges: 'Changes discarded', managePlan: 'Opening subscription management', contactSupport: 'Connecting to support…' } },
+    patients: { title: 'Pacientes', subtitle: 'Gestiona y revisa todas las mascotas registradas en tu clínica.', empty: 'Ninguna mascota coincide con esos filtros.', noResults: 'No hay resultados para esta búsqueda' },
+    filters: { more: 'Más filtros', clear: 'Limpiar' },
+    pets: { table: { pet: 'Mascota', species: 'Especie', breed: 'Raza', owner: 'Dueño', vet: 'Veterinario', vaccination: 'Vacunación', nextVisit: 'Próxima visita', actions: 'Acciones' } },
+    config: { title: 'Configuración', subtitle: 'Gestiona y personaliza tu clínica y la plataforma Doppy.', clinicInfo: 'Información de la clínica', name: 'Nombre de la clínica', address: 'Dirección', city: 'Ciudad', province: 'Provincia', postalCódigo: 'Código postal', phone: 'Teléfono', email: 'Correo', website: 'Sitio web', language: 'Idioma', save: 'Guardar cambios', cancel: 'Cancelar', plan: 'Tu plan actual', planProfessional: 'Plan Profesional', users: 'Usuarios', patients: 'Pacientes', nextCharge: 'Próximo cobro', managePlan: 'Gestionar suscripción', help: '¿Necesitas ayuda?', helpText: 'Nuestro equipo está listo para ayudarte con cualquier duda.', contactSupport: 'Contactar soporte', toast: { saveSuccess: '✅ Cambios guardados', discardChanges: 'Cambios descartados', managePlan: 'Abriendo la gestión de la suscripción', contactSupport: 'Conectando con soporte…' } },
     states: { upToDate: 'Al día', upcoming: 'Próxima', overdue: 'Vencido', active: 'Activo', pending: 'Pendiente', expired: 'Vencido', vacation: 'De vacaciones', inactive: 'Inactivo' },
     common: { ok: 'OK' }
   }
@@ -171,7 +171,7 @@ const __BODY_TEMPLATE__ = () => `
       <div style="margin-bottom:4px;">
         <img src="assets/icons/PawW.png" alt="Paw" style="width:34px;height:34px;object-fit:contain;display:block;">
       </div>
-      <h4 data-i18n="promo.title">Improve every pet’s health 💙</h4>
+      <h4 data-i18n="promo.title">Mejora la salud de cada mascota 💙</h4>
       <p data-i18n="promo.text">Descubre todas las funciones que Doppy tiene para tu clínica.</p>
       <button id="btnExplore" data-i18n="promo.button">Saber más</button>
     </div>
@@ -193,7 +193,7 @@ const __BODY_TEMPLATE__ = () => `
   <div class="main">
     <header class="topbar">
       <button id="btnMenu" class="icon-btn menu-btn">${ICON.menu}</button>
-      <div class="search">${ICON.search}<input id="globalSearch" data-i18n-placeholder="topbar.searchPlaceholder" placeholder="Search patients, owners, affiliation codes..."></div>
+      <div class="search">${ICON.search}<input id="globalSearch" data-i18n-placeholder="topbar.searchPlaceholder" placeholder="Buscar pacientes, dueños o códigos..."></div>
       <div class="topbar-right">
         <button class="clinic-pill">${ICON.building} <span id="clinicNombreLabel">Clínica Veterinaria Happy Paws</span> ${ICON.chevron}</button>
         <button class="bell" id="btnBell">${ICON.bell}<span class="dot" id="notifDot">3</span>
@@ -248,24 +248,24 @@ const __BODY_TEMPLATE__ = () => `
         <div class="card" style="margin-bottom:18px;">
           <div class="card-head">
             <h3 style="display:flex;align-items:center;gap:8px;">
-              <img src="assets/icons/NotiW.png" alt="Affiliation requests" style="width:18px;height:18px;object-fit:contain;display:block;">
+              <img src="assets/icons/NotiW.png" alt="Solicitudes de afiliación" style="width:18px;height:18px;object-fit:contain;display:block;">
               Solicitudes de afiliación
             </h3>
             <span class="badge amber" id="solicitudesCount">0</span>
           </div>
-          <p style="margin:-6px 0 12px;color:var(--muted);font-size:12.5px;">When an owner scans a QR code, it appears here so you can decide whether to approve or reject their affiliation.</p>
+          <p style="margin:-6px 0 12px;color:var(--muted);font-size:12.5px;">Cuando un dueño usa un código de afiliación, la solicitud aparece aquí para que la apruebes o la rechaces.</p>
           <div id="solicitudesBody"></div>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <div class="card-head"><h3>Gestión de afiliaciones</h3><button class="link" onclick="go('afiliaciones')">Ver todo</button></div>
-            <div style="overflow-x:auto;"><table><thead><tr><th>Pet</th><th>Dueño</th><th>Código</th><th>Estado</th><th>Expiration</th><th></th></tr></thead>
+            <div style="overflow-x:auto;"><table><thead><tr><th>Mascota</th><th>Dueño</th><th>Código</th><th>Estado</th><th>Vence</th><th></th></tr></thead>
             <tbody id="dashAfilBody"></tbody></table></div>
           </div>
           <div class="card">
             <div class="card-head"><h3>Personal veterinario</h3><button class="link" onclick="go('personal')">Ver todo</button></div>
-            <div style="overflow-x:auto;"><table><thead><tr><th>Doctor</th><th>Specialty</th><th>Estado</th><th></th></tr></thead>
+            <div style="overflow-x:auto;"><table><thead><tr><th>Veterinario</th><th>Especialidad</th><th>Estado</th><th></th></tr></thead>
             <tbody id="dashVetBody"></tbody></table></div>
           </div>
         </div>
@@ -275,44 +275,36 @@ const __BODY_TEMPLATE__ = () => `
       <section class="page" id="page-pacientes">
         <div class="breadcrumb"><a onclick="go('pacientes')" data-i18n="breadcrumbs.patients">Pacientes</a> / <b data-i18n="breadcrumbs.patientsList">Lista de pacientes</b></div>
         <div class="page-head">
-          <div><h1 data-i18n="patients.title">Pacientes (Pets)</h1><p data-i18n="patients.subtitle">Gestiona y revisa todas las mascotas registradas en tu clínica.</p></div>
+          <div><h1 data-i18n="patients.title">Pacientes</h1><p data-i18n="patients.subtitle">Gestiona y revisa todas las mascotas registradas en tu clínica.</p></div>
           <div class="head-actions">
-            <button class="btn" onclick="toast('Selecciona un archivo CSV para importar mascotas')">${ICON.upload} Import</button>
-            <button class="btn" onclick="toast('Exportando la lista de pacientes a CSV…')">${ICON.download} Export</button>
+            <button class="btn" onclick="toast('Selecciona un archivo CSV para importar mascotas')">${ICON.upload} Importar</button>
+            <button class="btn" onclick="toast('Exportando la lista de pacientes a CSV…')">${ICON.download} Exportar</button>
           </div>
         </div>
         <div class="stats">
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/PawB.png" alt="Pets"></div><div><h3>Total de mascotas</h3><div class="num" id="statTotalPets">—</div></div></div><div class="delta up">&nbsp;</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/CalendarW.png" alt="Appointments"></div><div><h3>Próximas citas</h3><div class="num" id="statPróximaAppts">—</div></div></div><div class="delta up">&nbsp;</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/PawB.png" alt="Vaccines"></div><div><h3>Vacunas pendientes</h3><div class="num" id="statVaccinesDue">—</div></div></div><div class="delta down">&nbsp;</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/pets/dogd.png" alt="Pacientes"></div><div><h3>Pacientes nuevos (Month)</h3><div class="num" id="statNewPacientes">—</div></div></div><div class="delta up">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/PawB.png" alt="Mascotas"></div><div><h3>Total de mascotas</h3><div class="num" id="statTotalPets">—</div></div></div><div class="delta up">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/CalendarW.png" alt="Citas"></div><div><h3>Próximas citas</h3><div class="num" id="statPróximaAppts">—</div></div></div><div class="delta up">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/PawB.png" alt="Vacunas"></div><div><h3>Vacunas pendientes</h3><div class="num" id="statVaccinesDue">—</div></div></div><div class="delta down">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/pets/dogd.png" alt="Pacientes"></div><div><h3>Pacientes nuevos (mes)</h3><div class="num" id="statNewPacientes">—</div></div></div><div class="delta up">&nbsp;</div></div>
         </div>
 
         <div class="filters">
-          <div class="search" style="max-width:280px;">${ICON.search}<input id="petSearch" placeholder="Search by name, owner, microchip…" oninput="renderPets()"></div>
-          <select id="fEspecie" onchange="renderPets()"><option value="">Especie: Todas</option><option>Dog</option><option>Cat</option></select>
+          <div class="search" style="max-width:280px;">${ICON.search}<input id="petSearch" placeholder="Buscar por nombre, dueño o raza…" oninput="renderPets()"></div>
+          <select id="fEspecie" onchange="renderPets()"><option value="">Especie: Todas</option><option value="Dog">Perro</option><option value="Cat">Gato</option><option value="Bird">Ave</option><option value="Turtle">Tortuga</option><option value="Rabbit">Conejo</option><option value="Lizard">Lagarto</option></select>
           <select id="fEstado" onchange="renderPets()"><option value="">Estado: Todos</option><option>Al día</option><option>Próxima</option><option>Vencido</option></select>
-          <button class="btn" onclick="togglePetFilters()">${ICON.filter} More filters</button>
+          <button class="btn" onclick="togglePetFilters()">${ICON.filter} Más filtros</button>
         </div>
         <div class="filter-panel" id="petFilterPanel">
           <div class="field">
             <label>Veterinario</label>
             <select id="fVeterinario" onchange="renderPets()">
-              <option value="">All</option>
-              <option>Dr. Emily Carter</option>
-              <option>Dr. James Wilson</option>
-              <option>Dr. Sophia Lee</option>
+              <option value="">Todos</option>
             </select>
           </div>
           <div class="field">
             <label>Raza</label>
             <select id="fRaza" onchange="renderPets()">
-              <option value="">All</option>
-              <option>Golden Retriever</option>
-              <option>Maine Coon</option>
-              <option>Bulldog Francés</option>
-              <option>Persa</option>
-              <option>Labrador</option>
+              <option value="">Todas</option>
             </select>
           </div>
           <button class="btn" onclick="clearPetFilters()" data-i18n="filters.clear">Limpiar</button>
@@ -321,12 +313,12 @@ const __BODY_TEMPLATE__ = () => `
         <div class="card">
           <div class="pets-table-wrap">
             <table>
-              <thead><tr><th>Pet</th><th>Especie</th><th>Raza</th><th>Dueño</th><th>Veterinario</th><th>Vacunación</th><th>Próxima visita</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Mascota</th><th>Especie</th><th>Raza</th><th>Dueño</th><th>Veterinario</th><th>Vacunación</th><th>Próxima visita</th><th>Acciones</th></tr></thead>
               <tbody id="petsBody"></tbody>
             </table>
           </div>
           <div class="table-foot">
-            <span id="petsCount">Loading…</span>
+            <span id="petsCount">Cargando…</span>
           </div>
         </div>
 
@@ -341,8 +333,8 @@ const __BODY_TEMPLATE__ = () => `
       <section class="page" id="page-afiliaciones">
         <div class="breadcrumb"><a onclick="go('afiliaciones')">Afiliaciones</a> / <b id="afilTabLabel">Códigos activos</b></div>
         <div class="page-head">
-          <div><h1>Afiliaciones</h1><p>Generate and manage affiliation codes so new owners can join your clinic.</p></div>
-          <div class="head-actions"><button class="btn primary" onclick="generarCodigo()">${ICON.plus} Generate New Código</button></div>
+          <div><h1>Afiliaciones</h1><p>Genera y administra los códigos para que los dueños se unan a tu clínica.</p></div>
+          <div class="head-actions"><button class="btn primary" onclick="generarCodigo()">${ICON.plus} Generar código</button></div>
         </div>
         <div class="stats">
           <div class="stat-card"><div class="top"><div class="stat-icon" style="background:var(--blue-100);">📋</div><div><h3>Códigos activos</h3><div class="num" id="statActivos">—</div></div></div><div class="delta up">Códigos disponibles</div></div>
@@ -357,16 +349,16 @@ const __BODY_TEMPLATE__ = () => `
         <div class="split">
           <div class="card">
             <div class="filters" style="margin-bottom:14px;">
-              <div class="search" style="max-width:280px;">${ICON.search}<input id="afilSearch" placeholder="Search code, used by, email…" oninput="renderAfiliaciones()"></div>
+              <div class="search" style="max-width:280px;">${ICON.search}<input id="afilSearch" placeholder="Buscar por código, dueño o correo…" oninput="renderAfiliaciones()"></div>
               <select id="afilEstado" onchange="renderAfiliaciones()"><option value="">Estado: Todos</option><option>Activo</option><option>Pendiente</option></select>
             </div>
             <div style="overflow-x:auto;"><table>
-              <thead><tr><th>Código</th><th>QR</th><th>Usado por</th><th>Correo</th><th>Estado</th><th>Expiration</th><th>Usos</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Código</th><th>QR</th><th>Usado por</th><th>Correo</th><th>Estado</th><th>Vence</th><th>Usos</th><th>Acciones</th></tr></thead>
               <tbody id="afilBody"></tbody>
             </table></div>
             <div class="table-foot">
               <span id="afilCount"></span>
-              <div class="pager"><button>‹</button><button class="active">1</button><button onclick="toast('Cargando página 2…')">2</button><button onclick="toast('Cargando página 3…')">3</button><span>…</span><button onclick="toast('Cargando página 5…')">5</button><button>›</button></div>
+              
             </div>
           </div>
 
@@ -388,8 +380,8 @@ const __BODY_TEMPLATE__ = () => `
         <div class="page-head">
           <div><h1>Personal</h1><p>Gestiona el equipo veterinario y el personal de tu clínica.</p></div>
           <div class="head-actions">
-            <button class="btn" onclick="toast('Invitación enviada por correo')">${ICON.invite} Invite Member</button>
-            <button class="btn" onclick="toast('Exportando la lista del personal…')">${ICON.download} Export List</button>
+            <button class="btn" onclick="toast('Invitación enviada por correo')">${ICON.invite} Invitar</button>
+            <button class="btn" onclick="toast('Exportando la lista del personal…')">${ICON.download} Exportar lista</button>
             <button class="btn primary" onclick="openVetModal()">${ICON.plus} Agregar veterinario</button>
           </div>
         </div>
@@ -403,11 +395,11 @@ const __BODY_TEMPLATE__ = () => `
         <div class="split">
           <div class="card">
             <div class="filters" style="margin-bottom:14px;">
-              <div class="search" style="max-width:280px;">${ICON.search}<input id="vetSearch" placeholder="Search veterinarian by name or specialty…" oninput="renderVets()"></div>
+              <div class="search" style="max-width:280px;">${ICON.search}<input id="vetSearch" placeholder="Buscar veterinario por nombre o especialidad…" oninput="renderVets()"></div>
               <select id="vetEstado" onchange="renderVets()"><option value="">Estado: Todos</option><option>Activo</option><option>De vacaciones</option><option>Inactivo</option></select>
             </div>
             <div style="overflow-x:auto;"><table>
-              <thead><tr><th>Veterinario</th><th>Rol</th><th>Specialty</th><th>Correo</th><th>Horario</th><th>Pacientes</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Veterinario</th><th>Rol</th><th>Especialidad</th><th>Correo</th><th>Horario</th><th>Pacientes</th><th>Estado</th><th>Acciones</th></tr></thead>
               <tbody id="vetsBody"></tbody>
             </table></div>
             <div class="table-foot"><span id="vetsCount"></span></div>
@@ -477,14 +469,14 @@ const __BODY_TEMPLATE__ = () => `
               <option value="trim">Este trimestre</option>
               <option value="anio">Este año</option>
             </select>
-            <button class="btn" onclick="exportarReportePDF()">${ICON.download} Export PDF</button>
+            <button class="btn" onclick="exportarReportePDF()">${ICON.download} Exportar PDF</button>
           </div>
         </div>
 
         <div class="stats">
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:var(--blue-100);">📅</div><div><h3>Total de citas</h3><div class="num" id="repCitas">312</div></div></div><div class="delta up" id="repCitasDelta">↑ 9.4% vs last month</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:var(--green-100);">✅</div><div><h3>Tasa de asistencia</h3><div class="num" id="repAsistencia">94%</div></div></div><div class="delta up" id="repAsistDelta">↑ 2.1% vs last month</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:var(--purple-100);">✨</div><div><h3>Pacientes nuevos</h3><div class="num" id="repNuevos">62</div></div></div><div class="delta up" id="repNuevosDelta">↑ 10.7% vs last month</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:var(--blue-100);">📅</div><div><h3>Total de citas</h3><div class="num" id="repCitas">312</div></div></div><div class="delta up" id="repCitasDelta">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:var(--green-100);">✅</div><div><h3>Tasa de asistencia</h3><div class="num" id="repAsistencia">94%</div></div></div><div class="delta up" id="repAsistDelta">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:var(--purple-100);">✨</div><div><h3>Pacientes nuevos</h3><div class="num" id="repNuevos">62</div></div></div><div class="delta up" id="repNuevosDelta">&nbsp;</div></div>
 
         </div>
 
@@ -519,11 +511,11 @@ const __BODY_TEMPLATE__ = () => `
             <div class="card-head"><h3>Resumen rápido</h3></div>
             <div class="kv"><span>Citas canceladas</span><span>19</span></div>
             <div class="kv"><span>Inasistencias</span><span>12 (3.8%)</span></div>
-            <div class="kv"><span>Tiempo promedio de uso del código</span><span>4.2 days</span></div>
-            <div class="kv"><span>Vaccines administered (month)</span><span>87</span></div>
+            <div class="kv"><span>Tiempo promedio de uso del código</span><span>—</span></div>
+            <div class="kv"><span>Vacunas aplicadas (mes)</span><span>87</span></div>
             <div class="kv"><span>Veterinario más solicitado</span><span>Dr. Emily Carter</span></div>
             <div class="kv"><span>Especialidad más solicitada</span><span>Medicina interna</span></div>
-            <button class="btn" style="width:100%;margin-top:14px;" onclick="generarReporteDetallado()">${ICON.file} Generate Detailed Report</button>
+            <button class="btn" style="width:100%;margin-top:14px;" onclick="generarReporteDetallado()">${ICON.file} Generar reporte detallado</button>
           </div>
         </div>
       </section>
@@ -537,10 +529,10 @@ const __BODY_TEMPLATE__ = () => `
   <div class="modal">
     <h2>Registrar mascota</h2><p class="sub">Agrega una nueva mascota a tu clínica.</p>
     <div class="form-grid two">
-      <div class="field"><label>Nombre</label><input id="mPetNombre" maxlength="30" placeholder="E.g. Rocky"></div>
+      <div class="field"><label>Nombre</label><input id="mPetNombre" maxlength="30" placeholder="Ej.: Rocky"></div>
       <div class="field"><label>Especie</label><select id="mPetEspecie"><option>Dog</option><option>Cat</option></select></div>
-      <div class="field"><label>Raza</label><input id="mPetRaza" maxlength="40" placeholder="E.g. Poodle"></div>
-      <div class="field"><label>Correo del dueño</label><input id="mPetDueño" type="email" maxlength="254" placeholder="owner@email.com"></div>
+      <div class="field"><label>Raza</label><input id="mPetRaza" maxlength="40" placeholder="Ej.: Poodle"></div>
+      <div class="field"><label>Correo del dueño</label><input id="mPetDueño" type="email" maxlength="254" placeholder="dueno@correo.com"></div>
       <div class="field"><label>Veterinario asignado</label>
         <select id="mPetVet"></select></div>
       <div class="field"><label>Próxima visita</label><input id="mPetDate" type="date"></div>
@@ -553,9 +545,9 @@ const __BODY_TEMPLATE__ = () => `
   <div class="modal">
     <h2>Agregar veterinario</h2><p class="sub">Agrega un nuevo doctor al equipo de tu clínica.</p>
     <div class="form-grid two">
-      <div class="field"><label>Nombre completo</label><input id="mVetNombre" maxlength="60" placeholder="E.g. Dr. Carlos Ruiz"></div>
-      <div class="field"><label>Specialty</label><input id="mVetSpec" maxlength="60" placeholder="E.g. Dermatology"></div>
-      <div class="field"><label>Correo</label><input id="mVetCorreo" type="email" maxlength="254" placeholder="email@happypawsvet.com"></div>
+      <div class="field"><label>Nombre completo</label><input id="mVetNombre" maxlength="60" placeholder="Ej.: Dr. Carlos Ruiz"></div>
+      <div class="field"><label>Especialidad</label><input id="mVetSpec" maxlength="60" placeholder="Ej.: Dermatología"></div>
+      <div class="field"><label>Correo</label><input id="mVetCorreo" type="email" maxlength="254" placeholder="veterinario@correo.com"></div>
       <div class="field"><label>Inicio de horario</label><input id="mVetHorarioStart" type="time" value="08:00"></div>
       <div class="field"><label>Fin de horario</label><input id="mVetHorarioEnd" type="time" value="17:00"></div>
     </div>
@@ -622,7 +614,7 @@ const ICON = {
 function stubPage(title, desc){
   return `
     <div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div></div>
-    <div class="empty-note">🚧 This section is under construction. Soon you'll be able to manage <b>${title.toLowerCase()}</b> directly from here.</div>
+    <div class="empty-note">🚧 Esta sección está en construcción. Pronto podrás gestionar <b>${title.toLowerCase()}</b> desde aquí.</div>
   `;
 }
 /* ============ DATA (cargada desde Supabase) ============ */
@@ -698,9 +690,9 @@ async function loadPets(){
       species: p.petTypes || '—',
       breed: p.pet_breed || '—',
       owner: p.users?.name || '—',
-      vet: p.veterinary_staff?.nombre || 'Not assigned yet',
+      vet: p.veterinary_staff?.nombre || 'Sin asignar',
       vac,
-      next: nextDue ? new Date(nextDue).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }) : 'No appointment',
+      next: nextDue ? new Date(nextDue).toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Sin cita',
       emoji: speciesToIcon(p.petTypes)
     };
   });
@@ -723,7 +715,7 @@ async function loadVets(){
     email: v.email || '—',
     schedule: (v.schedule_start && v.schedule_end) ? `${v.schedule_start.slice(0,5)} - ${v.schedule_end.slice(0,5)}` : '—',
     patients: 0, // TODO: contar mascotas/turnos asignados a este veterinario
-    status: v.status ? (v.status.charAt(0).toUpperCase() + v.status.slice(1).replace('_', ' ')) : 'Activo',
+    status: ({ active: 'Activo', vacation: 'De vacaciones', on_vacation: 'De vacaciones', inactive: 'Inactivo' })[v.status] || 'Activo',
     mv: v.license_number || ('MV-' + v.id)
   }));
 }
@@ -742,7 +734,7 @@ async function loadAfiliaciones(){
 
   if (error) { console.error('loadAfiliaciones', error); toast('Error al cargar las afiliaciones'); affiliations = []; expiredAfiliaciones = []; return; }
 
-  const statusLabel = { active: 'Activo', pending: 'Pendiente', rejected: 'Rechazared', unclaimed: 'Activo', expired: 'Expired' };
+  const statusLabel = { active: 'Activo', pending: 'Pendiente', rejected: 'Rechazado', unclaimed: 'Activo', expired: 'Vencido' };
 
   const mapped = (data || []).map(a => {
     const daysLeft = a.expiration_date ? Math.max(0, Math.ceil((new Date(a.expiration_date) - new Date()) / 86400000)) : 0;
@@ -752,7 +744,7 @@ async function loadAfiliaciones(){
       petId: a.pet_id,
       petNombre: a.pets?.pet_name || null,
       code: a.code,
-      owner: a.users?.name || (a.status === 'unclaimed' ? 'Not yet used' : '—'),
+      owner: a.users?.name || (a.status === 'unclaimed' ? 'Sin usar' : '—'),
       email: a.users?.email || '—',
       status: statusLabel[a.status] || a.status,
       exp: a.expiration_date ? new Date(a.expiration_date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }) : '—',
@@ -914,6 +906,25 @@ function togglePetFilters(){
   panel?.classList.toggle('open');
 }
 
+/* Especie guardada en inglés (Dog, Cat…) → texto en español para mostrar */
+function especieES(sp){
+  return ({ dog: 'Perro', cat: 'Gato', bird: 'Ave', turtle: 'Tortuga', rabbit: 'Conejo', lizard: 'Lagarto' })[String(sp || '').toLowerCase()] || sp;
+}
+
+/* Llena los filtros de veterinario y raza con los valores reales de los pacientes */
+function poblarFiltrosPacientes(){
+  const llenar = (id, valores, todos) => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const actual = sel.value;
+    const unicos = [...new Set(valores.filter(v => v && v !== '—' && v !== 'Sin asignar'))].sort((x, y) => x.localeCompare(y, 'es'));
+    sel.innerHTML = `<option value="">${todos}</option>` + unicos.map(v => `<option>${v}</option>`).join('');
+    sel.value = unicos.includes(actual) ? actual : '';
+  };
+  llenar('fVeterinario', pets.map(p => p.vet), 'Todos');
+  llenar('fRaza', pets.map(p => p.breed), 'Todas');
+}
+
 function clearPetFilters(){
   document.getElementById('fVeterinario').value = '';
   document.getElementById('fRaza').value = '';
@@ -925,32 +936,35 @@ function renderPets(){
   const especie = document.getElementById('fEspecie')?.value || '';
   const estado = document.getElementById('fEstado')?.value || '';
   const raza = document.getElementById('fRaza')?.value || '';
+  const vetSel = document.getElementById('fVeterinario')?.value || '';
+  poblarFiltrosPacientes();
   const filtered = pets.filter(p => {
-    const hayTexto = !q || [p.name, p.owner, p.breed, p.vet, p.species, p.id, p.vac, p.next].join(' ').toLowerCase().includes(q);
+    const hayTexto = !q || [p.name, p.owner, p.breed, p.vet, p.species, especieES(p.species), p.id, p.vac, p.next].join(' ').toLowerCase().includes(q);
     const coincideEspecie = !especie || p.species === especie;
     const coincideEstado = !estado || p.vac === estado;
     const coincideRaza = !raza || p.breed === raza;
-    return hayTexto && coincideEspecie && coincideEstado && coincideRaza;
+    const coincideVet = !vetSel || p.vet === vetSel;
+    return hayTexto && coincideEspecie && coincideEstado && coincideRaza && coincideVet;
   });
 
   document.getElementById('petsBody').innerHTML = filtered.map(p => `
     <tr class="table-row">
       <td><div class="cell-person"><div class="thumb"><img src="${p.emoji}" alt="${p.species}" style="width:100%;height:100%;object-fit:cover;border-radius:9px;"></div><div><div><b>${p.name}</b></div><div class="sub">${p.id}</div></div></div></td>
-      <td>${p.species}</td><td>${p.breed}</td>
+      <td>${especieES(p.species)}</td><td>${p.breed}</td>
       <td>${p.owner}</td><td>${p.vet}</td>
       <td>${vacBadge(p.vac)}</td><td>${p.next}</td>
       <td><div class="row-actions">
-        <button class="icon-btn" title="View" onclick="toast('Abriendo la ficha de ${p.name}')">${ICON.eye}</button>
-        <button class="icon-btn" title="Medical history" onclick="toast('Abriendo el historial médico de ${p.name}')">${ICON.file}</button>
-        <button class="icon-btn" title="Edit" onclick="toast('Editando los datos de ${p.name}')">${ICON.edit}</button>
-        <button class="icon-btn" title="Delete patient" onclick="eliminarPaciente(${p.dbId}, '${p.name.replace(/'/g, "\\'")}')">${ICON.more}</button>
+        <button class="icon-btn" title="Ver ficha" onclick="toast('Abriendo la ficha de ${p.name}')">${ICON.eye}</button>
+        <button class="icon-btn" title="Historial médico" onclick="toast('Abriendo el historial médico de ${p.name}')">${ICON.file}</button>
+        <button class="icon-btn" title="Editar" onclick="toast('Editando los datos de ${p.name}')">${ICON.edit}</button>
+        <button class="icon-btn" title="Eliminar paciente" onclick="eliminarPaciente(${p.dbId}, '${p.name.replace(/'/g, "\\'")}')">${ICON.more}</button>
       </div></td>
     </tr>
   `).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No se encontraron mascotas con esos filtros.</td></tr>`;
 
   const countEl = document.getElementById('petsCount');
   if(countEl){
-    countEl.textContent = filtered.length ? `Showing 1 to ${filtered.length} of ${filtered.length} pets` : 'No results found for this search';
+    countEl.textContent = filtered.length ? `Mostrando ${filtered.length} mascotas` : 'No hay resultados para esta búsqueda';
   }
 }
 
@@ -965,26 +979,26 @@ function renderAfiliaciones(){
   );
   document.getElementById('afilBody').innerHTML = list.map((a) => `
     <tr class="table-row">
-      <td><b>${a.code}</b><br><button class="link" style="padding:0;font-size:11.5px;" onclick="navigator.clipboard && navigator.clipboard.writeText('${a.code}');toast('Código copied to clipboard')">Copy ⧉</button></td>
-      <td><button class="thumb" style="width:26px;height:26px;font-size:11px;border:none;cursor:pointer;" title="View QR" onclick="showCódigoDetails('${a.code}')">▦</button></td>
+      <td><b>${a.code}</b><br><button class="link" style="padding:0;font-size:11.5px;" onclick="navigator.clipboard && navigator.clipboard.writeText('${a.code}');toast('Código copiado al portapapeles')">Copiar ⧉</button></td>
+      <td><button class="thumb" style="width:26px;height:26px;font-size:11px;border:none;cursor:pointer;" title="Ver QR" onclick="showCódigoDetails('${a.code}')">▦</button></td>
       <td>${a.owner}</td><td>${a.email}</td>
       <td>${statusBadge(a.status)}</td>
-      <td>${a.exp}${a.daysLeft?`<div class="sub" style="color:var(--muted);font-size:11.5px;">${a.daysLeft} days left</div>`:''}</td>
+      <td>${a.exp}${a.daysLeft?`<div class="sub" style="color:var(--muted);font-size:11.5px;">Quedan ${a.daysLeft} días</div>`:''}</td>
       <td>${a.uses}</td>
       <td><div class="row-actions">
         <button class="icon-btn" title="Ver detalles" onclick="showCódigoDetails('${a.code}')">${ICON.eye}</button>
-        <button class="icon-btn" title="Regenerate" onclick="regenerarCodigo('${a.code}')">${ICON.edit}</button>
-        <button class="icon-btn" title="Delete patient" onclick="eliminarPaciente(${a.petId || 'null'}, '${(a.petNombre || '').replace(/'/g, "\\'")}')">${ICON.more}</button>
+        <button class="icon-btn" title="Regenerar código" onclick="regenerarCodigo('${a.code}')">${ICON.edit}</button>
+        <button class="icon-btn" title="Eliminar paciente" onclick="eliminarPaciente(${a.petId || 'null'}, '${(a.petNombre || '').replace(/'/g, "\\'")}')">${ICON.more}</button>
       </div></td>
     </tr>
   `).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No hay códigos que coincidan con tu búsqueda.</td></tr>`;
-  document.getElementById('afilCount').textContent = `Showing 1 to ${list.length} of ${currentAfilList().length} ${afilTab==='activos' ? 'active' : 'expired'} codes`;
+  document.getElementById('afilCount').textContent = `Mostrando ${list.length} de ${currentAfilList().length} códigos ${afilTab==='activos' ? 'activos' : 'vencidos'}`;
 }
 
 function switchAfilTab(tab){
   afilTab = tab;
   document.querySelectorAll('#page-afiliaciones .tab').forEach(t => t.classList.toggle('active', t.dataset.tab===tab));
-  document.getElementById('afilTabLabel').textContent = tab==='activos' ? 'Códigos activos' : 'Expired Códigos';
+  document.getElementById('afilTabLabel').textContent = tab==='activos' ? 'Códigos activos' : 'Códigos vencidos';
   renderAfiliaciones();
   const list = currentAfilList();
   if(list.length) showCódigoDetails(list[0].code); else document.getElementById('codePanel').style.display = 'none';
@@ -1023,7 +1037,7 @@ function downloadQR(containerId, filename){
 function shareCódigo(code){
   const shareText = `Join Clínica Veterinaria Happy Paws on Doppy with code: ${code}`;
   if(navigator.share){
-    navigator.share({title:'Doppy affiliation code', text:shareText}).catch(()=>{});
+    navigator.share({title:'Código de afiliación de Doppy', text:shareText}).catch(()=>{});
   } else if(navigator.clipboard){
     navigator.clipboard.writeText(shareText);
     toast('🔗 Enlace copiado al portapapeles');
@@ -1040,7 +1054,7 @@ function randomCódigo(){
 
 async function eliminarPaciente(petId, petNombre){
   if (!petId) { toast('Esta fila no tiene un paciente vinculado'); return; }
-  const confirmed = confirm(`Delete ${petNombre || 'this patient'}? This also removes their vaccination records, appointments and affiliation history. This cannot be undone.`);
+  const confirmed = confirm(`¿Eliminar a ${petNombre || 'este paciente'}? También se borran sus vacunas, citas e historial de afiliación. No se puede deshacer.`);
   if (!confirmed) return;
   if (!requireSupabase()) return;
   const { error } = await supabaseClient.from('pets').delete().eq('id', petId);
@@ -1103,7 +1117,7 @@ function showCódigoDetails(code){
       <div style="margin-bottom:4px;">${statusBadge(a.status)}</div>
       <button class="btn" style="padding:6px 14px;font-size:12px;display:inline-flex;margin-top:4px;" onclick="navigator.clipboard && navigator.clipboard.writeText('${a.code}');toast('Código copied to clipboard')">⧉ Copy Código</button>
       <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.4;">
-        The owner can <b>scan the QR</b> or <b>type this code</b> into the Doppy app: both options do exactly the same thing — they send an affiliation request that appears under <b>Solicitudes de afiliación</b> on the Panel for you to approve or reject.
+        El dueño puede <b>escanear el QR</b> o <b>escribir este código</b> en la app de Doppy. Las dos opciones hacen lo mismo: envían una solicitud de afiliación que aparece en <b>Solicitudes de afiliación</b>, en el Panel, para que la apruebes o la rechaces.
       </p>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:8px;margin-top:14px;">
@@ -1225,13 +1239,13 @@ function renderVets(){
       <td>${v.spec}</td><td>${v.email}</td><td>${v.schedule}</td><td>${v.patients}</td>
       <td>${statusBadge(v.status)}</td>
       <td><div class="row-actions">
-        <button class="icon-btn" title="View profile" onclick="showVetDetails('${v.mv}')">${ICON.eye}</button>
-        <button class="icon-btn" title="Edit" onclick="toast('Editando el perfil de ${v.name}')">${ICON.edit}</button>
-        <button class="icon-btn" title="More" onclick="toast('Más acciones para ${v.name}')">${ICON.more}</button>
+        <button class="icon-btn" title="Ver perfil" onclick="showVetDetails('${v.mv}')">${ICON.eye}</button>
+        <button class="icon-btn" title="Editar" onclick="toast('Editando el perfil de ${v.name}')">${ICON.edit}</button>
+        <button class="icon-btn" title="Más acciones" onclick="toast('Más acciones para ${v.name}')">${ICON.more}</button>
       </div></td>
     </tr>
   `).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No hay veterinarios que coincidan.</td></tr>`;
-  document.getElementById('vetsCount').textContent = `Showing 1 to ${filtered.length} of ${vets.length} veterinarians`;
+  document.getElementById('vetsCount').textContent = `Mostrando ${filtered.length} de ${vets.length} veterinarios`;
   setText('statVets', vets.length);
 }
 
@@ -1454,7 +1468,7 @@ function getBuckets(range, since){
   }
   if (range === '30d') {
     const edges = Array.from({length:4}, (_,i) => new Date(since.getTime() + i*7*86400000));
-    return { size:'week', edges, labels:['Week 1','Week 2','Week 3','Week 4'] };
+    return { size:'week', edges, labels:['Semana 1','Semana 2','Semana 3','Semana 4'] };
   }
   const n = range === 'trim' ? 3 : 12;
   const edges = Array.from({length:n}, (_,i) => { const d = new Date(since); d.setMonth(since.getMonth()+i); return d; });
@@ -1483,11 +1497,11 @@ function bucketCount(dates, edges, size){
 function setDelta(id, current, previous){
   const el = document.getElementById(id);
   if (!el) return;
-  if (!previous) { el.textContent = 'vs previous period'; el.classNombre = 'delta up'; return; }
+  if (!previous) { el.textContent = 'vs. periodo anterior'; el.className = 'delta up'; return; }
   const pct = ((current - previous) / previous) * 100;
   const arrow = pct >= 0 ? '↑' : '↓';
-  el.textContent = `${arrow} ${Math.abs(pct).toFixed(1)}% vs previous period`;
-  el.classNombre = 'delta ' + (pct >= 0 ? 'up' : 'down');
+  el.textContent = `${arrow} ${Math.abs(pct).toFixed(1)}% vs. periodo anterior`;
+  el.className = 'delta ' + (pct >= 0 ? 'up' : 'down');
 }
 
 async function renderReportes(){
@@ -1569,7 +1583,7 @@ async function renderReportes(){
 
   // Especies y estado de vacunación: foto actual (no depende del rango de fechas)
   const speciesCounts = {};
-  pets.forEach(p => { const key = p.species || 'Other'; speciesCounts[key] = (speciesCounts[key] || 0) + 1; });
+  pets.forEach(p => { const key = especieES(p.species) || 'Otra'; speciesCounts[key] = (speciesCounts[key] || 0) + 1; });
   const dogs = speciesCounts['Dog'] || 0, cats = speciesCounts['Cat'] || 0;
   const others = Math.max(0, pets.length - dogs - cats);
 
@@ -1583,7 +1597,7 @@ async function renderReportes(){
   setDelta('repCitasDelta', totalAppts, prevTotalAppts);
   setDelta('repNuevosDelta', newPacientesCount, prevNewPacientesCount);
   const asistDeltaEl = document.getElementById('repAsistDelta');
-  if (asistDeltaEl) { asistDeltaEl.textContent = `${completed}/${attendanceBase || 0} completed`; asistDeltaEl.classNombre = 'delta up'; }
+  if (asistDeltaEl) { asistDeltaEl.textContent = `${completed} de ${attendanceBase || 0} completadas`; asistDeltaEl.className = 'delta up'; }
 
   /* ---- Resumen rápido ---- */
   const summaryCard = document.getElementById('reportsQuickSummaryCard');
@@ -1592,11 +1606,11 @@ async function renderReportes(){
       <div class="card-head"><h3>Resumen rápido</h3></div>
       <div class="kv"><span>Citas canceladas</span><span>${cancelled}</span></div>
       <div class="kv"><span>Inasistencias</span><span>${noShows} (${totalAppts ? ((noShows/totalAppts)*100).toFixed(1) : 0}%)</span></div>
-      <div class="kv"><span>Tiempo promedio de uso del código</span><span>${avgUsageDays} days</span></div>
-      <div class="kv"><span>Vaccines administered (month)</span><span>${vaccinesThisMonth}</span></div>
+      <div class="kv"><span>Tiempo promedio de uso del código</span><span>${avgUsageDays} días</span></div>
+      <div class="kv"><span>Vacunas aplicadas (mes)</span><span>${vaccinesThisMonth}</span></div>
       <div class="kv"><span>Veterinario más solicitado</span><span>${mostRequestedVet}</span></div>
       <div class="kv"><span>Especialidad más solicitada</span><span>${mostSpecialty}</span></div>
-      <button class="btn" style="width:100%;margin-top:14px;" onclick="generarReporteDetallado()">${ICON.file} Generate Detailed Report</button>
+      <button class="btn" style="width:100%;margin-top:14px;" onclick="generarReporteDetallado()">${ICON.file} Generar reporte detallado</button>
     `;
   }
 
@@ -1610,7 +1624,7 @@ async function renderReportes(){
   reportCharts.monthly = new Chart(document.getElementById('chartMonthly'), {
     type:'line',
     data:{ labels: buckets.labels, datasets:[{
-      label:'New patients', data: monthlyValues, borderColor:'#2563EB',
+      label:'Pacientes nuevos', data: monthlyValues, borderColor:'#2563EB',
       backgroundColor:'rgba(37,99,235,0.12)', fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#2563EB'
     }]},
     options:{ responsive:true, maintainAspectRatio:false,
@@ -1735,21 +1749,21 @@ function generarReporteDetallado(){
   y += 10;
 
   addLine('Personal veterinario', 13, true);
-  vets.forEach(v => addLine(`• ${v.name} — ${v.spec} — ${v.patients} patients — ${v.status}`));
+  vets.forEach(v => addLine(`• ${v.name} — ${v.spec} — ${v.patients} pacientes — ${v.status}`));
   y += 8;
 
   addLine('Activo Códigos de afiliación', 13, true);
-  affiliations.forEach(a => addLine(`• ${a.code} — ${a.owner} — ${a.status} — uses ${a.uses} — expires ${a.exp}`));
+  affiliations.forEach(a => addLine(`• ${a.code} — ${a.owner} — ${a.status} — usos ${a.uses} — vence ${a.exp}`));
   y += 8;
 
   addLine('Expired Códigos', 13, true);
-  if(!expiredAfiliaciones.length) addLine('No expired codes recorded.');
-  expiredAfiliaciones.forEach(a => addLine(`• ${a.code} — ${a.owner} — uses ${a.uses}`));
+  if(!expiredAfiliaciones.length) addLine('No hay códigos vencidos.');
+  expiredAfiliaciones.forEach(a => addLine(`• ${a.code} — ${a.owner} — usos ${a.uses}`));
   y += 8;
 
   addLine('Pendiente Solicitudes de afiliación', 13, true);
-  if(!solicitudes.length) addLine('No pending requests at this time.');
-  solicitudes.forEach(s => addLine(`• ${s.nombre} (${s.email}) — code ${s.code} — ${s.time}`));
+  if(!solicitudes.length) addLine('No hay solicitudes pendientes.');
+  solicitudes.forEach(s => addLine(`• ${s.nombre} (${s.email}) — código ${s.code} — ${s.time}`));
 
   doc.save(`doppy-detailed-report-${Date.now()}.pdf`);
   toast('📄 Reporte detallado generado y descargado');
@@ -1809,11 +1823,11 @@ async function loadClínicaConfiguración(){
   ]);
 
   const planNombre = clinic.plan ? clinic.plan.charAt(0).toUpperCase() + clinic.plan.slice(1) : 'Basic';
-  setText('planNombreLabel', planNombre + ' Plan');
+  setText('planNombreLabel', 'Plan ' + ({ Basic: 'Básico', Pro: 'Pro', Professional: 'Profesional' }[planNombre] || planNombre));
   setText('planUsuariosLabel', `${staffCount ?? 0} / ${clinic.max_users ?? '—'}`);
-  setText('planPacientesLabel', (petsCount ?? 0).toLocaleString('en-US'));
+  setText('planPacientesLabel', (petsCount ?? 0).toLocaleString('es'));
   setText('planNextChargeLabel', clinic.next_charge_date
-    ? new Date(clinic.next_charge_date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+    ? new Date(clinic.next_charge_date).toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' })
     : '—');
 }
 
@@ -1864,7 +1878,7 @@ async function guardarConfig(){
 
   currentAdminContext.clinicNombre = payload.clinic_name || currentAdminContext.clinicNombre;
   applyAdminContextToUI();
-  toast(getTranslation('config.toast.saveSuccess', '✅ Changes saved successfully'));
+  toast(getTranslation('config.toast.saveSuccess', '✅ Cambios guardados'));
 }
 
 /* ============ TOAST ============ */
