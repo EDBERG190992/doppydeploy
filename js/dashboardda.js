@@ -34,6 +34,13 @@ let currentAdminContext = { clinicNombre: null, email: null, isFallback: true };
    (auth.users -> veterinary.auth_user_id). Si el admin llegó acá
    vía logindv, la sesión ya debería existir en el navegador.
    --------------------------------------------------------- */
+async function cerrarSesionClinica(){
+  if (!confirm('¿Cerrar sesión en Doppy?')) return;
+  try { if (supabaseClient) await supabaseClient.auth.signOut(); } catch (e) { console.error(e); }
+  ['accountType','userId','userEmail','userName','doppy_user_type','vetClinicId','vetStaffId','vetVeterinaryId'].forEach(k => localStorage.removeItem(k));
+  window.location.href = 'index.html';
+}
+
 async function loadCurrentAdminContext(){
   if (!supabaseClient) return;
   try {
@@ -1996,12 +2003,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('ddNotif').classList.remove('open');
     document.getElementById('ddPerfil').classList.remove('open');
   });
-  document.getElementById('btnLogout').addEventListener('click', () => {
-    if(confirm('Cerrar sesión of Doppy?')) toast('Sesión cerrada. ¡Hasta pronto!');
-  });
-  document.getElementById('ddLogout').addEventListener('click', () => {
-    if(confirm('Cerrar sesión of Doppy?')) toast('Sesión cerrada. ¡Hasta pronto!');
-  });
+  // Antes estos botones solo mostraban un mensaje: no cerraban la sesión.
+  document.getElementById('btnLogout').addEventListener('click', cerrarSesionClinica);
+  document.getElementById('ddLogout').addEventListener('click', cerrarSesionClinica);
   document.getElementById('btnExplore').addEventListener('click', () => toast('Explorando todas las funciones de Doppy…'));
   document.getElementById('cfgIdioma')?.addEventListener('change', (e) => setIdioma(e.target.value));
   document.getElementById('globalSearch').addEventListener('input', (e) => {
