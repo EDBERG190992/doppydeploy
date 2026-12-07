@@ -86,8 +86,6 @@ function limpiarFallos() {
 
 function validarLogin(name, email, pass) {
   const errores = [];
-  if (!name) errores.push(['name', 'Escribe tu nombre.']);
-  else if (!RE_NOMBRE.test(name)) errores.push(['name', 'El nombre solo puede tener letras y espacios.']);
   if (!email) errores.push(['email', 'Escribe tu correo.']);
   else if (email.length > 254 || !RE_EMAIL.test(email)) errores.push(['email', 'Escribe un correo válido.']);
   if (!pass) errores.push(['pass', 'Escribe tu contraseña.']);
@@ -95,8 +93,15 @@ function validarLogin(name, email, pass) {
   return errores;
 }
 
+/* Deja solo letras, espacios, punto, apóstrofo y guion (lo que acepta la base). */
+function nombreValido(n) {
+  const limpio = String(n || '').replace(/[^\p{L} .'-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  return limpio.length >= 2 ? limpio.charAt(0).toUpperCase() + limpio.slice(1) : 'Usuario';
+}
+
 async function login() {
-  const name  = document.getElementById('name').value.trim().replace(/\s+/g, ' ');
+  // El login ya no pide nombre: se usa la parte del correo antes de la @ como respaldo.
+  const name  = (document.getElementById('email').value.trim().split('@')[0] || 'Usuario');
   const email = document.getElementById('email').value.trim().toLowerCase();
   const pass  = document.getElementById('pass').value;
   const btn   = document.querySelector('.btn-cta');
@@ -158,7 +163,7 @@ async function login() {
       // PASO 4 — Dueño sin perfil todavía: se crea la fila en "users".
       const { data: inserted, error: insertErr } = await supabaseClient
         .from('users')
-        .insert([{ name: name, email: user.email, auth_user_id: user.id }])
+        .insert([{ name: nombreValido(user.user_metadata?.nombre || user.user_metadata?.name || name), email: user.email, auth_user_id: user.id }])
         .select('id_client, name, email')
         .single();
       if (insertErr || !inserted) {
