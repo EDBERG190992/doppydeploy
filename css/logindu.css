@@ -1,6 +1,6 @@
 /* ============================================================
-   Doppy — Login de veterinaria (logindv.html)
-   Mismo diseño que logindu.css (los dos HTML son iguales).
+   Doppy — Login de dueños (logindu.html)
+   logindv.css usa el mismo diseño (mismo HTML para veterinaria).
    ============================================================ */
 :root{
   --blue:#087cbf;
@@ -107,7 +107,7 @@ button{font-family:inherit;cursor:pointer;}
 /* Círculo grande con la mascota en el centro del panel */
 .right-circle-lg{
   position:absolute;width:300px;height:300px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-48%);
-  background:rgba(255,255,255,.14) url('assets/catd.png') center/62% no-repeat;
+  background:rgba(255,255,255,.14) url('../assets/pets/dogd.png') center/62% no-repeat;
   box-shadow:0 0 0 26px rgba(255,255,255,.06), 0 0 0 52px rgba(255,255,255,.04);
 }
 .right-wave{

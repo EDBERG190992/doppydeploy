@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Doppy – Panel de la clínica</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dashboardda.css">
+<link rel="stylesheet" href="css/dashboardda.css">
 
 <!-- Supabase (ruta UMD explícita: deja disponible window.supabase) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/supabase-client.js"></script>
 <!-- Gráficos de la sección Informes (window.Chart) -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <!-- Exportar informes a PDF (window.jspdf) -->
@@ -22,6 +23,6 @@
      Por eso el script va al final: #root tiene que existir cuando se ejecute. -->
 <div id="root"></div>
 
-<script src="dashboardda.js"></script>
+<script src="js/dashboardda.js"></script>
 </body>
 </html>

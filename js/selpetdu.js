@@ -15,10 +15,7 @@
 
 let supabaseClient = null;
 try {
-  supabaseClient = window.supabase.createClient(
-    'https://xyiebwrjkmvmcpdhenjk.supabase.co',
-    'sb_publishable_0Qsrr-I39mcgsm_yj8dEEA_DhtV_2fg'
-  );
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 } catch (e) {
   console.error('No se pudo conectar a Supabase (revisa tu conexión a internet):', e);
 }

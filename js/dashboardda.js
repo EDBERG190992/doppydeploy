@@ -10,13 +10,11 @@
    inválida, etc.) el resto de la app se sigue mostrando igual — solo
    que sin datos reales — en vez de dejar la pantalla en blanco. */
 // TODO: pegá tu anon/publishable key real acá.
-const SUPABASE_URL = 'https://xyiebwrjkmvmcpdhenjk.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5aWVid3Jqa212bWNwZGhlbmprIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1NDc3OTMsImV4cCI6MjA5NzEyMzc5M30.ABcKRjoz9Cd5lSngSON8BblpBpljcPaZk-8lfh91RU8';
 
 let supabaseClient = null;
 try {
   if (window.supabase && typeof window.supabase.createClient === 'function') {
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   } else {
     console.error('[Doppy] Supabase JS library did not load (check the CDN <script> tag in the HTML).');
   }
@@ -156,7 +154,7 @@ const __BODY_TEMPLATE__ = () => `
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="logo" style="display:flex;justify-content:center;margin-bottom:16px;">
-      <img src="assets/Type 2.png" alt="Doppy Logo" width="150" height="130">
+      <img src="assets/logo.png" alt="Doppy Logo" width="150" height="130">
     </div>
     <nav class="nav" id="nav">
       <button class="nav-item" data-page="dashboard">${ICON.home} <span data-i18n="nav.dashboard">Panel</span></button>
@@ -168,7 +166,7 @@ const __BODY_TEMPLATE__ = () => `
     </nav>
     <div class="promo">
       <div style="margin-bottom:4px;">
-        <img src="assets/paww.png" alt="Paw" style="width:34px;height:34px;object-fit:contain;display:block;">
+        <img src="assets/icons/PawW.png" alt="Paw" style="width:34px;height:34px;object-fit:contain;display:block;">
       </div>
       <h4 data-i18n="promo.title">Improve every pet’s health 💙</h4>
       <p data-i18n="promo.text">Descubre todas las funciones que Doppy tiene para tu clínica.</p>
@@ -247,7 +245,7 @@ const __BODY_TEMPLATE__ = () => `
         <div class="card" style="margin-bottom:18px;">
           <div class="card-head">
             <h3 style="display:flex;align-items:center;gap:8px;">
-              <img src="assets/NotiW.png" alt="Affiliation requests" style="width:18px;height:18px;object-fit:contain;display:block;">
+              <img src="assets/icons/NotiW.png" alt="Affiliation requests" style="width:18px;height:18px;object-fit:contain;display:block;">
               Solicitudes de afiliación
             </h3>
             <span class="badge amber" id="solicitudesCount">0</span>
@@ -281,10 +279,10 @@ const __BODY_TEMPLATE__ = () => `
           </div>
         </div>
         <div class="stats">
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/PawB.png" alt="Pets"></div><div><h3>Total de mascotas</h3><div class="num" id="statTotalPets">—</div></div></div><div class="delta up">&nbsp;</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/CalendarW.png" alt="Appointments"></div><div><h3>Próximas citas</h3><div class="num" id="statPróximaAppts">—</div></div></div><div class="delta up">&nbsp;</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/PawB.png" alt="Vaccines"></div><div><h3>Vacunas pendientes</h3><div class="num" id="statVaccinesDue">—</div></div></div><div class="delta down">&nbsp;</div></div>
-          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/dogd.png" alt="Pacientes"></div><div><h3>Pacientes nuevos (Month)</h3><div class="num" id="statNewPacientes">—</div></div></div><div class="delta up">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/PawB.png" alt="Pets"></div><div><h3>Total de mascotas</h3><div class="num" id="statTotalPets">—</div></div></div><div class="delta up">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/CalendarW.png" alt="Appointments"></div><div><h3>Próximas citas</h3><div class="num" id="statPróximaAppts">—</div></div></div><div class="delta up">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/icons/PawB.png" alt="Vaccines"></div><div><h3>Vacunas pendientes</h3><div class="num" id="statVaccinesDue">—</div></div></div><div class="delta down">&nbsp;</div></div>
+          <div class="stat-card"><div class="top"><div class="stat-icon" style="background:#fff;"><img src="assets/pets/dogd.png" alt="Pacientes"></div><div><h3>Pacientes nuevos (Month)</h3><div class="num" id="statNewPacientes">—</div></div></div><div class="delta up">&nbsp;</div></div>
         </div>
 
         <div class="filters">
@@ -644,7 +642,7 @@ const statCounters = { activos: 0, total: 0 };
 
 function requireSupabase(){
   if (!supabaseClient) {
-    toast('⚠️ Not connected to Supabase — check SUPABASE_ANON_KEY and your internet connection');
+    toast('⚠️ Not connected to Supabase — check SUPABASE_KEY and your internet connection');
     return false;
   }
   return true;
@@ -657,14 +655,14 @@ function requireSupabase(){
 function speciesToIcon(petTypes){
   const key = (petTypes || '').toLowerCase();
   const map = {
-    dog: 'assets/dogd.png',
-    cat: 'assets/catd.png',
-    bird: 'assets/parrotd.png',
-    turtle: 'assets/turtled.png',
-    rabbit: 'assets/rabitd.png',
-    lizard: 'assets/lizardd.png'
+    dog: 'assets/pets/dogd.png',
+    cat: 'assets/pets/catd.png',
+    bird: 'assets/pets/parrotd.png',
+    turtle: 'assets/pets/turtled.png',
+    rabbit: 'assets/pets/rabitd.png',
+    lizard: 'assets/pets/lizardd.png'
   };
-  return map[key] || 'assets/PawB.png';
+  return map[key] || 'assets/icons/PawB.png';
 }
 
 async function loadPets(){
