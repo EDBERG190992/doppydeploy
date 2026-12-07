@@ -903,7 +903,7 @@ function renderPetProfile(){
 
 function vaccStatus(v){
   if(!v.next_due_date) return 'ok';
-  return new Date(v.next_due_date) < new Date() ? 'late' : 'ok';
+  return new Date(v.next_due_date + 'T00:00:00') < new Date(new Date().toDateString()) ? 'late' : 'ok';
 }
 
 function renderVaccTable(){
@@ -1509,7 +1509,7 @@ function getNotificationItems(){
   const pet = currentPet();
   vaccinations.forEach(v => {
     if(!v.next_due_date) return;
-    const days = Math.ceil((new Date(v.next_due_date) - new Date()) / 86400000);
+    const days = Math.ceil((new Date(v.next_due_date + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000);
     if(days < 0) items.push({ id: `v${v.id}`, kind: 'alert', icon: '⚠️', title: `Vacuna vencida: ${v.vaccine_name}`, desc: `${pet?.pet_name || ''} debía recibirla el ${fmtDate(v.next_due_date)}.`, date: v.next_due_date });
     else if(days <= 30) items.push({ id: `v${v.id}`, kind: 'reminder', icon: '💉', title: `Próxima vacuna: ${v.vaccine_name}`, desc: `${pet?.pet_name || ''} · ${fmtDate(v.next_due_date)} (en ${days} días)`, date: v.next_due_date });
   });

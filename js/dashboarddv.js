@@ -14,7 +14,7 @@ let CURRENT_STAFF_ID = null;
 let CURRENT_VETERINARY_ID = null;
 let currentStaffContext = { name: null, role: null, email: null, phone: null, specialty: null, license: null, clinicName: null };
 
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
 /* ---------- helpers compartidos ---------- */
 function speciesToIcon(petTypes){
@@ -22,16 +22,17 @@ function speciesToIcon(petTypes){
   const map = { dog:'assets/pets/dogd.png', cat:'assets/pets/catd.png', bird:'assets/pets/parrotd.png', turtle:'assets/pets/turtled.png', rabbit:'assets/pets/rabitd.png', lizard:'assets/pets/lizardd.png' };
   return map[key] || 'assets/icons/PawB.png';
 }
-function ageToText(age, isYears){ return `${age ?? 0} ${isYears ? 'year' : 'month'}${age === 1 ? '' : 's'}`; }
+function ageToText(age, isYears){ const n = Number(age ?? 0); return `${n} ${isYears ? (n === 1 ? 'año' : 'años') : (n === 1 ? 'mes' : 'meses')}`; }
+function especieES(sp){ return ({ dog:'Perro', cat:'Gato', bird:'Ave', turtle:'Tortuga', rabbit:'Conejo', lizard:'Lagartija' })[String(sp||'').toLowerCase()] || sp || 'Mascota'; }
 function dateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function timeAgoDv(iso){
   const diffMs = Date.now() - new Date(iso).getTime();
   const mins = Math.floor(diffMs / 60000);
-  if(mins < 1) return 'Just now';
-  if(mins < 60) return mins + 'm ago';
+  if(mins < 1) return 'Ahora';
+  if(mins < 60) return 'Hace ' + mins + ' min';
   const hrs = Math.floor(mins / 60);
-  if(hrs < 24) return hrs + 'h ago';
-  return Math.floor(hrs / 24) + 'd ago';
+  if(hrs < 24) return 'Hace ' + hrs + ' h';
+  const dias = Math.floor(hrs / 24); return 'Hace ' + dias + (dias === 1 ? ' día' : ' días');
 }
 function setTextDv(id, val){ const el = document.getElementById(id); if(el) el.textContent = val; }
 function getInitials(name){
@@ -120,16 +121,17 @@ async function loadCurrentStaffContext(){
     CURRENT_VETERINARY_ID = staff.veterinary_id;
 
     const { data: clinic } = await supabaseClient
-      .from('veterinary').select('clinic_name').eq('id_veterinary', staff.veterinary_id).maybeSingle();
+      .from('veterinary').select('clinic_name, plan').eq('id_veterinary', staff.veterinary_id).maybeSingle();
 
     currentStaffContext = {
-      name: staff.nombre || 'Veterinarian',
-      role: staff.rol || 'Veterinarian',
+      name: staff.nombre || 'Veterinario',
+      role: staff.rol || 'Veterinario',
       email: staff.email || '—',
       phone: staff.telefono || '—',
       specialty: staff.specialty || '—',
       license: staff.license_number || '—',
-      clinicName: clinic?.clinic_name || '—'
+      clinicName: clinic?.clinic_name || '—',
+      plan: clinic?.plan || 'light'
     };
   }catch(e){
     console.error('[Doppy] loadCurrentStaffContext failed:', e);
@@ -137,7 +139,7 @@ async function loadCurrentStaffContext(){
 }
 
 function initAccountView(){
-  const name = currentStaffContext.name || 'Veterinarian';
+  const name = currentStaffContext.name || 'Veterinario';
   const initials = getInitials(name) || 'VS';
 
   const topbarAvatarEl = document.getElementById('topbar-avatar');
@@ -157,16 +159,24 @@ function initAccountView(){
   if(heroTitleEl) heroTitleEl.textContent = `¡Bienvenido de nuevo, ${name.split(' ')[0]}!`;
   if(heroSubtitleEl) heroSubtitleEl.textContent = 'Este es el resumen de tu clínica hoy.';
   if(avatarEl) avatarEl.textContent = initials;
+  // Antes el foro mostraba "AR" (de un veterinario de ejemplo) y el perfil "Plan Pro" fijo.
+  const composeAvatarEl = document.getElementById('compose-avatar');
+  if(composeAvatarEl) composeAvatarEl.textContent = initials;
+  const planEl = document.getElementById('profile-plan');
+  if(planEl){
+    const planes = { light: 'Doppy Light', basic: 'Doppy Light', jumbo: 'Doppy Jumbo', tailored: 'Doppy Tailored' };
+    planEl.textContent = planes[String(currentStaffContext.plan || '').toLowerCase()] || 'Doppy Light';
+  }
   if(profileNameEl) profileNameEl.textContent = name;
   if(profileRoleEl) profileRoleEl.textContent = `${currentStaffContext.role} · ${currentStaffContext.clinicName}`;
 
   if(profileInfoEl){
     const items = [
-      ['Email', currentStaffContext.email],
-      ['Phone', currentStaffContext.phone],
-      ['Clinic', currentStaffContext.clinicName],
-      ['Specialty', currentStaffContext.specialty],
-      ['License', currentStaffContext.license]
+      ['Correo', currentStaffContext.email],
+      ['Teléfono', currentStaffContext.phone],
+      ['Clínica', currentStaffContext.clinicName],
+      ['Especialidad', currentStaffContext.specialty],
+      ['Licencia', currentStaffContext.license]
     ];
     profileInfoEl.innerHTML = items.map(item =>
       `<div class="info-row"><span class="info-label">${item[0]}</span><span class="info-val">${item[1]}</span></div>`
@@ -175,8 +185,8 @@ function initAccountView(){
 
   if(dbNoteEl){
     dbNoteEl.textContent = CURRENT_VETERINARY_ID
-      ? '🔗 Connected to Supabase.'
-      : '⚠️ No active session — sign in to see your real clinic data.';
+      ? '🔗 Conectado a Supabase.'
+      : '⚠️ No hay sesión activa: inicia sesión para ver los datos de tu clínica.';
   }
 }
 
@@ -203,11 +213,11 @@ async function loadPetsFromSupabase(){
   pets = (data || []).map(p => {
     const dueDates = (p.vaccination_record || []).map(v => v.next_due_date).filter(Boolean).sort();
     const nextDue = dueDates[0];
-    let vaccine = 'Up to date';
+    let vaccine = 'Al día';
     if(nextDue){
-      const days = (new Date(nextDue) - new Date()) / 86400000;
-      if(days < 0) vaccine = 'Pending';
-      else if(days <= 30) vaccine = 'Next';
+      const days = (fechaLocal(nextDue) - hoySinHora()) / 86400000;
+      if(days < 0) vaccine = 'Vencida';
+      else if(days <= 30) vaccine = 'Próxima';
     }
     const apptDates = (p.appointments || []).map(a => a.appointment_date).sort();
     const now = Date.now();
@@ -216,17 +226,17 @@ async function loadPetsFromSupabase(){
 
     return {
       id: p.id,
-      name: p.pet_name || 'No name',
+      name: p.pet_name || 'Sin nombre',
       img: speciesToIcon(p.petTypes),
       breed: p.pet_breed || '—',
       age: ageToText(p.pet_age, p.pet_year !== false),
       weight: '—',
-      type: p.petTypes || 'Pet',
+      type: especieES(p.petTypes),
       color: '—',
       owner: p.users?.name || '—',
       phone: p.users?.phone || '—',
-      lastVisit: past.length ? new Date(past[past.length-1]).toLocaleDateString('en-GB') : 'N/A',
-      nextVisit: future.length ? new Date(future[0]).toLocaleDateString('en-GB') : 'N/A',
+      lastVisit: past.length ? new Date(past[past.length-1]).toLocaleDateString('es') : 'Sin visitas',
+      nextVisit: future.length ? new Date(future[0]).toLocaleDateString('es') : 'Sin cita',
       vaccine,
       notes: '',
       affiliated: true,
@@ -241,7 +251,7 @@ function renderPetAvatar(p){
 }
 
 function buildPetsGrid(search=''){
-  const vcBc = { 'Up to date':'b-green', 'Next':'b-blue', 'Pending':'b-orange' };
+  const vcBc = { 'Al día':'b-green', 'Próxima':'b-blue', 'Vencida':'b-orange' };
   const query = search.trim().toLowerCase();
   const el = document.getElementById('pets-grid');
   if(!el) return;
@@ -257,15 +267,15 @@ function buildPetsGrid(search=''){
       <div class="pbreed">${p.age}</div>
       <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
         <span class="badge ${vcBc[p.vaccine]||'b-orange'}">${p.vaccine}</span>
-        <span class="badge ${p.affiliated?'b-green':'b-red'}">${p.affiliated?'Affiliated':'Not affiliated'}</span>
+        <span class="badge ${p.affiliated?'b-green':'b-red'}">${p.affiliated?'Afiliada':'Sin afiliar'}</span>
       </div>
-    </div>`).join('') || `<p style="color:#6B7280;font-size:13px;padding:12px;">No pets found.</p>`;
+    </div>`).join('') || `<p style="color:#6B7280;font-size:13px;padding:12px;">No se encontraron mascotas.</p>`;
 }
 
 function buildPetOptions(){
   const select = document.getElementById('f-pet');
   if(!select) return;
-  select.innerHTML = `<option value="">Select pet...</option>` + pets.map(p =>
+  select.innerHTML = `<option value="">Seleccionar mascota...</option>` + pets.map(p =>
     `<option value="${p.id}">${p.name} – ${p.breed}</option>`
   ).join('');
 }
@@ -277,7 +287,7 @@ function applySearch(){
 }
 
 async function newPet(){
-  if(!CURRENT_VETERINARY_ID){ alert('No clinic linked to this account yet.'); return; }
+  if(!CURRENT_VETERINARY_ID){ alert('Esta cuenta todavía no está vinculada a una clínica.'); return; }
   // Se vuelve a preguntar mientras el dato no sea válido (Cancelar sale).
   let name = null;
   while(true){
@@ -301,11 +311,11 @@ async function newPet(){
     pet_name: name, pet_breed: breed, petTypes: 'Dog',
     primary_clinic_id: CURRENT_VETERINARY_ID, assigned_veterinarian_id: CURRENT_STAFF_ID
   });
-  if(error){ console.error('[Doppy] newPet', error); alert('Error registering pet: ' + error.message); return; }
+  if(error){ console.error('[Doppy] newPet', error); alert('Error al registrar la mascota: ' + error.message); return; }
   await loadPetsFromSupabase();
   buildPetsGrid();
   buildPetOptions();
-  alert('Pet successfully registered.');
+  alert('Mascota registrada.');
 }
 
 /* ============================================================
@@ -327,29 +337,29 @@ async function openPet(id){
     supabaseClient.from('vaccination_record').select('id, vaccine_name, dose_number, next_due_date, created_at').eq('pet_id', id).order('created_at', { ascending: false })
   ]);
 
-  p.medicalRecords = (recordsRes.data || []).map(r => ({ date: new Date(r.created_at).toLocaleDateString('en-GB'), summary: r.description || r.record_type || '—' }));
-  p.prescriptions = (rxRes.data || []).map(r => ({ date: new Date(r.created_at).toLocaleDateString('en-GB'), medicine: r.medicine, instructions: r.instructions || '' }));
-  p.privateNotes = (notesRes.data || []).map(n => ({ date: new Date(n.created_at).toLocaleDateString('en-GB'), note: n.note }));
+  p.medicalRecords = (recordsRes.data || []).map(r => ({ date: new Date(r.created_at).toLocaleDateString('es'), summary: r.description || r.record_type || '—' }));
+  p.prescriptions = (rxRes.data || []).map(r => ({ date: new Date(r.created_at).toLocaleDateString('es'), medicine: r.medicine, instructions: r.instructions || '' }));
+  p.privateNotes = (notesRes.data || []).map(n => ({ date: new Date(n.created_at).toLocaleDateString('es'), note: n.note }));
   p.vaccinations = (vaccRes.data || []).map(v => ({
-    date: new Date(v.created_at).toLocaleDateString('en-GB'),
+    date: new Date(v.created_at).toLocaleDateString('es'),
     name: v.vaccine_name,
     dose: v.dose_number || 1,
-    next: v.next_due_date ? new Date(v.next_due_date).toLocaleDateString('en-GB') : '—'
+    next: v.next_due_date ? fechaLocal(v.next_due_date).toLocaleDateString('es') : '—'
   }));
 
-  const vcBc = { 'Up to date':'b-green', 'Next':'b-blue', 'Pending':'b-orange' };
+  const vcBc = { 'Al día':'b-green', 'Próxima':'b-blue', 'Vencida':'b-orange' };
   const recordsHtml = p.medicalRecords.map(r => `
       <div class="info-row"><span class="info-label">${r.date}</span><span class="info-val">${r.summary}</span></div>
-    `).join('') || `<p style="font-size:13px;color:#6B7280">No medical records available.</p>`;
+    `).join('') || `<p style="font-size:13px;color:#6B7280">No hay historial médico.</p>`;
   const prescriptionHtml = p.prescriptions.length ? p.prescriptions.map(r => `
       <div class="info-row"><span class="info-label">${r.date}</span><span class="info-val">${r.medicine} — ${r.instructions}</span></div>
-    `).join('') : `<p style="font-size:13px;color:#6B7280">No prescriptions have been added yet.</p>`;
+    `).join('') : `<p style="font-size:13px;color:#6B7280">Todavía no hay recetas.</p>`;
   const privateNotesHtml = p.privateNotes.length ? p.privateNotes.map(n => `
       <div class="info-row"><span class="info-label">${n.date}</span><span class="info-val">${n.note}</span></div>
-    `).join('') : `<p style="font-size:13px;color:#6B7280">No private notes yet.</p>`;
+    `).join('') : `<p style="font-size:13px;color:#6B7280">Todavía no hay notas privadas.</p>`;
   const vaccinationsHtml = (p.vaccinations||[]).length ? p.vaccinations.map(v => `
-      <div class="info-row"><span class="info-label">${v.date}</span><span class="info-val">${v.name} (dose ${v.dose}) — next due: ${v.next}</span></div>
-    `).join('') : `<p style="font-size:13px;color:#6B7280">No vaccines recorded yet.</p>`;
+      <div class="info-row"><span class="info-label">${v.date}</span><span class="info-val">${v.name} (dosis ${v.dose}) — próxima: ${v.next}</span></div>
+    `).join('') : `<p style="font-size:13px;color:#6B7280">Todavía no hay vacunas registradas.</p>`;
 
   document.getElementById('pet-detail').innerHTML = `
     <div class="pet-profile-card">
@@ -359,69 +369,68 @@ async function openPet(id){
         <div style="font-size:13px;color:#6B7280">${p.breed} · ${p.age} · ${p.weight}</div>
         <div class="pet-tags">
           <span class="pet-tag">${p.type}</span>
-          <span class="pet-tag">Color: ${p.color}</span>
-          <span class="badge ${vcBc[p.vaccine]||'b-orange'}">${p.vaccine}</span>
-          <span class="badge ${p.affiliated?'b-green':'b-red'}">${p.affiliated?'Affiliated':'Not affiliated'}</span>
+                    <span class="badge ${vcBc[p.vaccine]||'b-orange'}">${p.vaccine}</span>
+          <span class="badge ${p.affiliated?'b-green':'b-red'}">${p.affiliated?'Afiliada':'Sin afiliar'}</span>
         </div>
       </div>
     </div>
     <div class="info2">
       <div class="info-card">
-        <h3>Owner</h3>
-        <div class="info-row"><span class="info-label">Name</span><span class="info-val">${p.owner}</span></div>
-        <div class="info-row"><span class="info-label">Phone</span><span class="info-val">${p.phone}</span></div>
+        <h3>Dueño</h3>
+        <div class="info-row"><span class="info-label">Nombre</span><span class="info-val">${p.owner}</span></div>
+        <div class="info-row"><span class="info-label">Teléfono</span><span class="info-val">${p.phone}</span></div>
       </div>
       <div class="info-card">
-        <h3>History</h3>
-        <div class="info-row"><span class="info-label">Last visit</span><span class="info-val">${p.lastVisit}</span></div>
-        <div class="info-row"><span class="info-label">Next appointment</span><span class="info-val">${p.nextVisit}</span></div>
+        <h3>Historial</h3>
+        <div class="info-row"><span class="info-label">Última visita</span><span class="info-val">${p.lastVisit}</span></div>
+        <div class="info-row"><span class="info-label">Próxima cita</span><span class="info-val">${p.nextVisit}</span></div>
       </div>
     </div>
     <div class="section-card" style="margin-bottom:12px">
-      <div class="section-header"><span class="section-title">Medical records</span></div>
+      <div class="section-header"><span class="section-title">Historial médico</span></div>
       ${recordsHtml}
     </div>
     <div class="section-card" style="margin-bottom:12px">
-      <div class="section-header"><span class="section-title">Vaccinations</span></div>
+      <div class="section-header"><span class="section-title">Vacunas</span></div>
       ${vaccinationsHtml}
       <div style="margin-top:12px">
         <div class="form-group">
-          <label>Vaccine name</label>
-          <input id="new-vaccine-name" type="text" maxlength="60" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px" placeholder="Example: Rabies, Distemper, Parvovirus, Bordetella...">
+          <label>Nombre de la vacuna</label>
+          <input id="new-vaccine-name" type="text" maxlength="60" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px" placeholder="Ej.: Rabia, Moquillo, Parvovirus, Bordetella...">
         </div>
         <div class="form-row" style="display:flex;gap:12px;margin-top:10px">
           <div class="form-group" style="flex:1">
-            <label>Dose number</label>
+            <label>Número de dosis</label>
             <input id="new-vaccine-dose" type="number" min="1" max="10" step="1" value="1" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px">
           </div>
           <div class="form-group" style="flex:1">
-            <label>Next due date (optional)</label>
+            <label>Próxima dosis (opcional)</label>
             <input id="new-vaccine-next" type="date" min="${dateKey(new Date())}" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px">
           </div>
         </div>
-        <button class="btn-submit" style="margin-top:12px" onclick="saveVaccination(${p.id})">Save vaccine</button>
+        <button class="btn-submit" style="margin-top:12px" onclick="saveVaccination(${p.id})">Guardar vacuna</button>
       </div>
     </div>
     <div class="section-card" style="margin-bottom:12px">
-      <div class="section-header"><span class="section-title">Prescriptions</span></div>
+      <div class="section-header"><span class="section-title">Recetas</span></div>
       ${prescriptionHtml}
       <div style="margin-top:12px">
         <div class="form-group">
-          <label>Prescription details</label>
-          <textarea id="new-prescription" maxlength="500" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px;min-height:80px;resize:vertical" placeholder="Example: Amoxicillin 250 mg, twice daily for 7 days."></textarea>
+          <label>Detalle de la receta</label>
+          <textarea id="new-prescription" maxlength="500" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px;min-height:80px;resize:vertical" placeholder="Ej.: Amoxicilina 250 mg, dos veces al día por 7 días."></textarea>
         </div>
-        <button class="btn-submit" onclick="savePrescription(${p.id})">Save prescription</button>
+        <button class="btn-submit" onclick="savePrescription(${p.id})">Guardar receta</button>
       </div>
     </div>
     <div class="section-card">
-      <div class="section-header"><span class="section-title">Private veterinarian notes</span></div>
+      <div class="section-header"><span class="section-title">Notas privadas del veterinario</span></div>
       ${privateNotesHtml}
       <div style="margin-top:12px">
         <div class="form-group">
-          <label>Note for veterinarian</label>
-          <textarea id="new-private-note" maxlength="1000" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px;min-height:80px;resize:vertical" placeholder="Example: Follow up after surgery in 2 weeks."></textarea>
+          <label>Nota</label>
+          <textarea id="new-private-note" maxlength="1000" style="width:100%;border:1px solid #E5E7EB;border-radius:8px;padding:10px;font-size:13px;min-height:80px;resize:vertical" placeholder="Ej.: Control después de la cirugía en 2 semanas."></textarea>
         </div>
-        <button class="btn-submit" onclick="savePrivateNote(${p.id})">Save note</button>
+        <button class="btn-submit" onclick="savePrivateNote(${p.id})">Guardar nota</button>
       </div>
     </div>`;
 }
@@ -454,7 +463,7 @@ async function saveVaccination(petId){
     pet_id: petId, veterinary_id: CURRENT_VETERINARY_ID,
     vaccine_name: name, dose_number: dose, next_due_date: next
   });
-  if(error){ console.error('[Doppy] saveVaccination', error); alert('Error saving vaccine: ' + error.message); return; }
+  if(error){ console.error('[Doppy] saveVaccination', error); alert('Error al guardar la vacuna: ' + error.message); return; }
 
   // El estado de vacunación de la mascota (Up to date/Next/Pending) depende
   // de esto, así que se recarga la lista completa de pacientes también.
@@ -470,7 +479,7 @@ async function savePrescription(petId){
     pet_id: petId, veterinarian_id: CURRENT_STAFF_ID,
     medicine: text.split('.')[0] || text, instructions: text
   });
-  if(error){ console.error('[Doppy] savePrescription', error); alert('Error saving prescription: ' + error.message); return; }
+  if(error){ console.error('[Doppy] savePrescription', error); alert('Error al guardar la receta: ' + error.message); return; }
   openPet(petId);
 }
 
@@ -481,7 +490,7 @@ async function savePrivateNote(petId){
   const { error } = await supabaseClient.from('vet_private_notes').insert({
     pet_id: petId, veterinarian_id: CURRENT_STAFF_ID, note: text
   });
-  if(error){ console.error('[Doppy] savePrivateNote', error); alert('Error saving note: ' + error.message); return; }
+  if(error){ console.error('[Doppy] savePrivateNote', error); alert('Error al guardar la nota: ' + error.message); return; }
   openPet(petId);
 }
 
@@ -492,7 +501,8 @@ let allAppts = [];
 let clinicStaff = [];
 
 const APPT_TYPE_COLOR = { vaccination:'blue', consultation:'green', review:'orange', dermatology:'purple', deworming:'orange', grooming:'blue', checkup:'blue', other:'blue' };
-const APPT_TYPE_LABEL_TO_KEY = { 'Vaccination':'vaccination', 'Consultation':'consultation', 'Review':'review', 'Dermatology check':'dermatology', 'Deworming':'deworming' };
+// Las opciones del formulario están en español; antes se buscaban en inglés y toda cita quedaba como 'other'.
+const APPT_TYPE_LABEL_TO_KEY = { 'Vacunación':'vaccination', 'Consulta':'consultation', 'Control':'review', 'Reseña':'review', 'Chequeo de dermatología':'dermatology', 'Desparasitación':'deworming' };
 
 async function loadAppointmentsFromSupabase(){
   if(!CURRENT_VETERINARY_ID){ allAppts = []; return; }
@@ -527,7 +537,7 @@ async function loadClinicStaffFromSupabase(){
 function populateVetSelects(){
   const opts = clinicStaff.map(v => `<option value="${v.id}">${v.nombre}</option>`).join('');
   const filterVet = document.getElementById('filter-vet');
-  if(filterVet) filterVet.innerHTML = `<option value="">All veterinarians</option>` + opts;
+  if(filterVet) filterVet.innerHTML = `<option value="">Todos los veterinarios</option>` + opts;
   const fVet = document.getElementById('f-vet');
   if(fVet) fVet.innerHTML = opts || (CURRENT_STAFF_ID ? `<option value="${CURRENT_STAFF_ID}">${currentStaffContext.name}</option>` : '');
 }
@@ -555,7 +565,7 @@ function buildAppts(search=''){
       </div>
       <span class="badge ${bc}">${a.type}</span>
     </div>`;
-  }).join('') || `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No appointments today.</p>`;
+  }).join('') || `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No hay citas hoy.</p>`;
 }
 
 let reminders = [];
@@ -573,14 +583,13 @@ async function loadRemindersFromSupabase(){
   if(error){ console.error('[Doppy] loadRemindersFromSupabase', error); reminders = []; return; }
   reminders = (data || []).map(r => {
     const pet = pets.find(p => p.id === r.pet_id);
-    const days = (new Date(r.next_due_date) - new Date()) / 86400000;
-    const status = days < 0 ? 'Expired' : (days <= 14 ? 'Next' : 'Pending');
-    const bc = status === 'Expired' ? 'b-red' : (status === 'Next' ? 'b-blue' : 'b-orange');
-    const ico = status === 'Expired' ? '⚠️' : (status === 'Next' ? '🔔' : 'ℹ️');
-    const dateLabel = days < 0
-      ? `Expired: ${new Date(r.next_due_date).toLocaleDateString('en-GB')}`
-      : `Next dose: ${new Date(r.next_due_date).toLocaleDateString('en-GB')}`;
-    return { ico, title: `${pet?.name || 'Pet'} ${r.vaccine_name}`, date: dateLabel, status, bc };
+    const days = (fechaLocal(r.next_due_date) - hoySinHora()) / 86400000;
+    const status = days < 0 ? 'Vencida' : (days <= 14 ? 'Próxima' : 'Pendiente');
+    const bc = status === 'Vencida' ? 'b-red' : (status === 'Próxima' ? 'b-blue' : 'b-orange');
+    const ico = status === 'Vencida' ? '⚠️' : (status === 'Próxima' ? '🔔' : 'ℹ️');
+    const fecha = fechaLocal(r.next_due_date).toLocaleDateString('es');
+    const dateLabel = days < 0 ? `Venció: ${fecha}` : `Próxima dosis: ${fecha}`;
+    return { ico, title: `${pet?.name || 'Mascota'} · ${r.vaccine_name}`, date: dateLabel, status, bc };
   });
 }
 
@@ -596,7 +605,7 @@ function buildReminders(){
         <div class="rem-date">${r.date}</div>
       </div>
       <span class="rem-status badge ${r.bc}">${r.status}</span>
-    </div>`).join('') : `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No reminders right now.</p>`;
+    </div>`).join('') : `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No hay recordatorios por ahora.</p>`;
 }
 
 /* ---- dashboard stats + recent activity ---- */
@@ -630,7 +639,7 @@ function buildRecentActivity(){
   const el = document.querySelector('#view-dash .activity-grid');
   if(!el) return;
   if(!recentActivity.length){
-    el.innerHTML = `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No recent activity yet.</p>`;
+    el.innerHTML = `<p style="color:#6B7280;font-size:13px;padding:8px 0;">Todavía no hay actividad reciente.</p>`;
     return;
   }
   el.innerHTML = recentActivity.map(a => `
@@ -679,7 +688,7 @@ function buildTimeline(){
     const evs = todays.filter(a => parseInt(a.time.split(':')[0]) === h);
     const evHTML = evs.length ? evs.map(a => {
       const p = pets.find(x => x.id === a.petId);
-      return `<div class="tl-ev ${a.color}">${p ? p.name : 'Pet'} · ${a.type}</div>`;
+      return `<div class="tl-ev ${a.color}">${p ? p.name : 'Mascota'} · ${a.type}</div>`;
     }).join('') : `<div class="tl-empty"></div>`;
     return `<div class="tl-row"><span class="tl-hour">${h}:00</span><div class="tl-events">${evHTML}</div></div>`;
   }).join('');
@@ -701,7 +710,7 @@ function nav(page){
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   const navEl = document.querySelector(`[data-page="${page}"]`);
   if(navEl) navEl.classList.add('active');
-  const titles = { dash:'Dashboard', calendar:'Calendar', pets:'Pets', forum:'Forum', profile:'Profile' };
+  const titles = { dash:'Panel', calendar:'Calendario', pets:'Mascotas', forum:'Foro', profile:'Perfil' };
   document.getElementById('page-title').textContent = titles[page] || '';
   if(page === 'dash')          showView('dash');
   else if(page === 'calendar') { showView('calendar'); initFullCal(); }
@@ -720,8 +729,8 @@ let calFilterMode = 'today';
 
 function fmtTime(t){ const [h,m] = t.split(':'); const hr = parseInt(h); return `${hr>12?hr-12:hr||12}:${m} ${hr>=12?'PM':'AM'}`; }
 function fmtDateLabel(d){
-  const days = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
-  const ms = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  const days = ['DOMINGO','LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO'];
+  const ms = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
   return `${days[d.getDay()]} ${d.getDate()} ${ms[d.getMonth()]}`;
 }
 
@@ -765,7 +774,7 @@ function buildFCSchedule(){
           <div class="appt-block-time">${fmtTime(a.time)}</div>
           <div class="appt-block-type">${a.type}</div>
         </div>
-        <div class="appt-block-menu" title="Options">⋮</div>
+        <div class="appt-block-menu" title="Opciones">⋮</div>
       </div>`;
     }).join('');
     return `<div class="schedule-row">
@@ -797,7 +806,7 @@ function buildFCUpcoming(){
       </div>
       <div class="upcoming-date">${d} ${MONTHS[parseInt(m)-1].slice(0,3)}<br>${fmtTime(a.time)}</div>
     </div>`;
-  }).join('') || `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No upcoming appointments.</p>`;
+  }).join('') || `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No hay próximas citas.</p>`;
 }
 
 function buildFCMonthNav(){
@@ -915,12 +924,12 @@ async function saveAppt(){
     title: type, appointment_date: isoDateTime, type: APPT_TYPE_LABEL_TO_KEY[type] || 'other',
     status: 'scheduled', notes
   });
-  if(error){ console.error('[Doppy] saveAppt', error); alert('Error saving appointment: ' + error.message); return; }
+  if(error){ console.error('[Doppy] saveAppt', error); alert('Error al guardar la cita: ' + error.message); return; }
 
   closeModal();
   await loadAppointmentsFromSupabase();
   buildFCSchedule(); buildMiniCal(); buildAppts(); buildCal();
-  alert(`✅ Appointment saved:\n${type} on ${date} at ${time}`);
+  alert(`✅ Cita guardada:\n${type} el ${fechaLocal(date).toLocaleDateString('es')} a las ${time}`);
 }
 
 /* ============================================================
@@ -964,12 +973,12 @@ async function loadForumPostsFromSupabase(){
 
   forumPosts = rows.map(r => {
     const isStaff = r.author_type === 'staff';
-    const authorName = isStaff ? (staffMap[r.author_id] || 'Veterinarian') : (ownerMap[r.author_id] || 'Community member');
+    const authorName = isStaff ? (staffMap[r.author_id] || 'Veterinario') : (ownerMap[r.author_id] || 'Miembro de la comunidad');
     const badge = r.post_type === 'tip' ? 'vet' : (r.post_type === 'event' ? 'event' : 'community');
-    const badgeLabel = r.post_type === 'tip' ? 'Veterinary Tip' : (r.post_type === 'event' ? 'Event' : 'Community');
+    const badgeLabel = r.post_type === 'tip' ? 'Consejo veterinario' : (r.post_type === 'event' ? 'Evento' : 'Comunidad');
     return {
-      id: r.id, author: authorName, role: isStaff ? 'Veterinarian' : 'Pet owner',
-      clinic: isStaff ? currentStaffContext.clinicName : 'Community',
+      id: r.id, author: authorName, role: isStaff ? 'Veterinario' : 'Dueño de mascota',
+      clinic: isStaff ? currentStaffContext.clinicName : 'Comunidad',
       initials: getInitials(authorName) || '—', color: isStaff ? '#3B82F6' : '#10B981',
       time: timeAgoDv(r.created_at), badge, badgeLabel, type: r.post_type || 'community',
       title: r.title, body: r.content || '', img: r.image_url ? '🖼️' : '',
@@ -991,7 +1000,7 @@ function buildForumEvents(){
   const el = document.getElementById('dv-upcoming-events');
   if(!el) return;
   if(!dvEvents.length){
-    el.innerHTML = `<p style="color:#6B7280;font-size:13px;">No upcoming events yet.</p>`;
+    el.innerHTML = `<p style="color:#6B7280;font-size:13px;">No hay próximos eventos.</p>`;
     return;
   }
   el.innerHTML = dvEvents.map(e => `
@@ -1012,7 +1021,7 @@ function buildTrending(){
     <div class="trending-item" style="cursor:pointer" onclick="openForumPostDetail(${t.id})">
       <div class="trending-num">${i+1}</div>
       <span class="trending-text">${t.title}</span>
-    </div>`).join('') : `<p style="color:#6B7280;font-size:13px;padding:8px 0;">No vet tips posted yet.</p>`;
+    </div>`).join('') : `<p style="color:#6B7280;font-size:13px;padding:8px 0;">Todavía no hay consejos publicados.</p>`;
 }
 
 function openForumPostDetail(id){
@@ -1059,24 +1068,24 @@ function buildPosts(){
         </button>
         <button class="post-action post-action-save${p.saved?' liked':''}" onclick="toggleSave(${p.id})">
           <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
-          ${p.saved?'Saved':'Save'}
+          ${p.saved?'Guardado':'Guardar'}
         </button>
         <button class="post-action" onclick="sharePost(${p.id})">
           <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          Share
+          Compartir
         </button>
       </div>
       <div id="comments-${p.id}" style="display:none;margin-top:10px;border-top:1px solid #F3F4F6;padding-top:10px">
-        <div style="font-size:12px;color:#6B7280;margin-bottom:8px">Comments (local preview only — see note in code)</div>
+        <div style="font-size:12px;color:#6B7280;margin-bottom:8px">Comentarios (vista previa: todavía no se guardan)</div>
         <div id="comments-list-${p.id}"></div>
         <div style="display:flex;gap:8px;margin-top:8px">
           <div class="compose-avatar" style="width:28px;height:28px;font-size:11px">${getInitials(currentStaffContext.name)||'VS'}</div>
-          <input type="text" placeholder="Write a comment..." style="flex:1;border:1px solid #E5E7EB;border-radius:8px;padding:6px 10px;font-size:12px;outline:none;font-family:inherit" id="comment-input-${p.id}" onkeydown="if(event.key==='Enter')addComment(${p.id})"/>
-          <button onclick="addComment(${p.id})" style="padding:6px 12px;background:#3B82F6;color:#fff;border:none;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600">Send</button>
+          <input type="text" placeholder="Escribe un comentario..." style="flex:1;border:1px solid #E5E7EB;border-radius:8px;padding:6px 10px;font-size:12px;outline:none;font-family:inherit" id="comment-input-${p.id}" onkeydown="if(event.key==='Enter')addComment(${p.id})"/>
+          <button onclick="addComment(${p.id})" style="padding:6px 12px;background:#3B82F6;color:#fff;border:none;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600">Enviar</button>
         </div>
       </div>
     </div>`;
-  }).join('') || `<p style="color:#6B7280;font-size:13px;padding:12px;">No posts yet.</p>`;
+  }).join('') || `<p style="color:#6B7280;font-size:13px;padding:12px;">Todavía no hay publicaciones.</p>`;
 }
 
 function toggleLike(id){
@@ -1092,10 +1101,10 @@ function toggleSave(id){
 }
 function sharePost(id){
   navigator.clipboard?.writeText(window.location.href+'#post-'+id).catch(()=>{});
-  alert('Link copied to clipboard! 🔗');
+  alert('¡Enlace copiado! 🔗');
 }
 function postMenu(id){
-  alert('Options:\nReport post\nHide post\nCopy link');
+  alert('Opciones:\nReportar publicación\nOcultar publicación\nCopiar enlace');
 }
 function toggleComments(id){
   const el = document.getElementById(`comments-${id}`);
@@ -1110,7 +1119,7 @@ function addComment(id){
   div.style.cssText = 'display:flex;gap:8px;margin-bottom:8px;align-items:flex-start';
   div.innerHTML = `<div class="compose-avatar" style="width:26px;height:26px;font-size:10px;flex-shrink:0">${getInitials(currentStaffContext.name)||'VS'}</div>
     <div style="background:#F9FAFB;border-radius:8px;padding:6px 10px;flex:1">
-      <div style="font-size:11px;font-weight:600;margin-bottom:2px">${currentStaffContext.name || 'Veterinarian'}</div>
+      <div style="font-size:11px;font-weight:600;margin-bottom:2px">${currentStaffContext.name || 'Veterinario'}</div>
       <div style="font-size:12px;color:#374151">${text}</div>
     </div>`;
   list.appendChild(div);
@@ -1152,7 +1161,7 @@ async function submitPost(){
     [titleEl, validarTextoDv(title, 3, 120, 'Título')],
     [textEl,  validarTextoDv(text, 5, 2000, 'Texto') || (enlaces > 3 ? 'Máximo 3 enlaces por publicación.' : null)]
   ])) return;
-  if(!CURRENT_STAFF_ID){ alert('No active session — sign in to post.'); return; }
+  if(!CURRENT_STAFF_ID){ alert('Inicia sesión para publicar.'); return; }
 
   const typeMap = { tip:'tip', event:'event', poll:'poll', post:'community' };
   const postType = typeMap[composeType] || 'community';
@@ -1180,7 +1189,7 @@ function openForumPost(){
   document.getElementById('forum-feed').scrollTo({ top:0, behavior:'smooth' });
 }
 
-function showComingSoon(){ alert('Coming soon! This feature will be available in the next version.'); }
+function showComingSoon(){ alert('¡Muy pronto! Esta función estará en la próxima versión.'); }
 
 function initForum(){ buildTrending(); buildPosts(); buildForumEvents(); }
 
